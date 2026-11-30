@@ -1,1 +1,96 @@
 
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Usama Kiryana Store - Nestle Pani Home Delivery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f6f6}
+header{background:#0a7a42;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;line-height:1.1}.logo span{color:#ffcc00}.logo small{font-size:11px;font-weight:400;display:block}
+.search{flex:1;max-width:420px;display:flex}.search input{flex:1;padding:11px;border:none;border-radius:8px 0 0 8px;outline:none}.search button{background:#ffcc00;border:none;padding:0 14px;border-radius:0 8px 8px 0;font-weight:700;cursor:pointer}
+.cart-btn{background:#fff;color:#0a7a42;border:none;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.topbar{background:#ffcc00;text-align:center;padding:7px;font-size:13px;font-weight:700}
+.hero{background:linear-gradient(90deg,#0057a8,#00a0e3);color:#fff;padding:22px 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#ffcc00}
+.hero p{margin:10px 0}.hero button{background:#fff;color:#0057a8;border:none;padding:12px 20px;border-radius:25px;font-weight:800;cursor:pointer}
+.nestle-badge{background:#fff;color:#0057a8;padding:14px;border-radius:14px;text-align:center;min-width:150px}.nestle-badge b{font-size:22px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:14px 16px}.cat{background:#fff;border:2px solid #eee;padding:10px 16px;border-radius:25px;white-space:nowrap;cursor:pointer;font-weight:700}.cat.active{background:#0a7a42;color:#fff}
+.section{padding:4px 16px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:#fff;border-radius:14px;overflow:hidden;padding-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);position:relative}
+.card.hot{border:2px solid #00a0e3}.card .tag{position:absolute;top:8px;left:8px;background:#ff0000;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:700}
+.card .img{font-size:52px;text-align:center;padding:18px 0 8px;background:#e8f6ff}
+.card h3{font-size:15px;padding:0 12px;min-height:36px}.card .unit{font-size:12px;color:#777;padding:0 12px}.card .price{padding:6px 12px;font-weight:900;color:#0a7a42;font-size:17px}.card .price s{color:#999;font-size:13px;font-weight:400}
+.card button{margin:0 12px;width:calc(100% - 24px);background:#0a7a42;color:#fff;border:none;padding:10px;border-radius:8px;font-weight:800;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:380px;background:#fff;z-index:101;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}
+.drawer-head{padding:16px;display:flex;justify-content:space-between;border-bottom:1px solid #eee}.drawer-head button{border:none;background:#eee;padding:8px 12px;border-radius:20px;cursor:pointer}
+.cart-items{flex:1;overflow:auto;padding:12px}.c-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:center}.qty{display:flex;gap:8px;margin-top:6px;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:900}
+.delivery{padding:12px}.delivery input,.delivery textarea,.delivery select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:5px 0}
+.drawer-foot{padding:14px;border-top:1px solid #eee}.row{display:flex;justify-content:space-between;margin:5px 0}.row.total{font-size:18px;font-weight:900}
+.order-btn{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
+.call-btn{width:100%;background:#0a7a42;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:8px}
+footer{background:#111;color:#fff;padding:20px;text-align:center}footer a{color:#ffcc00;text-decoration:none;font-weight:700}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:25px;display:none;z-index:200}
+</style>
+</head>
+<body>
+<header><div class="logo">HAFIZ USAMA <span>KIRYANA STORE</span><small>Nestle Pani • Home Delivery</small></div><div class="search"><input id="searchInput" placeholder="Search... Nestle Pani, Chawal, Oil..." oninput="render()"><button>Search</button></div><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></header>
+<div class="topbar">💧 Nestle Pani + Kiryana - 30 Min Me Home Delivery • 0309-9047288</div>
+
+<div class="hero">
+<div><h1>Nestle Pani<br><span>Ghar Pe Pohanchayein!</span></h1><p>19 Litre Gallon, 1.5 Litre, 500ml - Sab se sasta, sab se tez!</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">💧 Pani Order Karo</button><p>📞 0309-9047288</p></div>
+<div class="nestle-badge"><div style="font-size:40px">💧</div><b>NESTLE</b><div>Pure Life</div><div style="font-size:12px;margin-top:6px">19L Gallon Sirf Rs 450</div></div>
+</div>
+
+<div class="cats" id="cats"></div>
+<div class="section" id="products"><h2 id="secTitle">💧 Nestle Pani - Sab Se Zyada Chalne Wala</h2><div class="grid" id="grid"></div></div>
+
+<div class="section" style="background:#fff;margin:16px;border-radius:14px"><h2>⭐ Kyun Hum Se?</h2><p style="line-height:1.8;margin-top:8px">✅ Original Nestle Pani - Sealed Gallon<br>✅ Kiryana Wholesale Rate Pe<br>✅ 30 Min Me Delivery<br>✅ Cash on Delivery</p></div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer"><div class="drawer-head"><h3>🛒 Tumhara Cart</h3><button onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div>
+<div class="delivery"><input id="custName" placeholder="Apna Naam"><input id="custPhone" placeholder="Phone - 03xx-xxxxxxx"><textarea id="custAddr" rows="2" placeholder="Poora Address..."></textarea><select id="payMethod"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option></select></div>
+<div class="drawer-foot"><div class="row"><span>Subtotal</span><span id="subTotal">Rs 0</span></div><div class="row"><span>Delivery</span><span id="delFee">Rs 0</span></div><div class="row total"><span>Total</span><span id="grandTotal">Rs 0</span></div><button class="order-btn" onclick="orderWhatsApp()">📲 WhatsApp Pe Order Karo</button><button class="call-btn" onclick="window.location.href='tel:03099047288'">📞 Call - 0309-9047288</button></div></div>
+
+<footer><h3>HAFIZ USAMA KIRYANA STORE</h3><p>💧 Nestle Pani • Kiryana • Home Delivery</p><p>📞 <a href="tel:03099047288">0309-9047288</a></p><p style="font-size:12px;opacity:.6;margin-top:8px">© 2026 Hafiz Usama Kiryana Store</p></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const products=[
+{id:1,name:"Nestle Pure Life - 19 Litre Gallon",unit:"19 Litre - Gallon",price:450,old:550,cat:"Nestle Pani",em:"💧",hot:true},
+{id:2,name:"Nestle Pure Life - 1.5 Litre",unit:"1.5 Litre - 6 Bottle Pack",price:540,old:620,cat:"Nestle Pani",em:"💧",hot:true},
+{id:3,name:"Nestle Pure Life - 500ml",unit:"500ml - 12 Bottle Pack",price:480,old:540,cat:"Nestle Pani",em:"💧",hot:true},
+{id:4,name:"Nestle Pure Life - 330ml",unit:"330ml - 12 Bottle",price:380,old:430,cat:"Nestle Pani",em:"💧"},
+{id:5,name:"Super Basmati Chawal",unit:"5 KG Bag",price:1450,old:1650,cat:"Chawal & Atta",em:"🍚"},
+{id:6,name:"Atta - Fine",unit:"10 KG Bag",price:1150,old:1300,cat:"Chawal & Atta",em:"🌾"},
+{id:7,name:"Cooking Oil",unit:"5 Litre",price:2750,old:2950,cat:"Oil & Ghee",em:"🫗"},
+{id:8,name:"Desi Ghee",unit:"1 KG",price:1850,old:2100,cat:"Oil & Ghee",em:"🧈"},
+{id:9,name:"Daal Masoor",unit:"1 KG",price:380,old:420,cat:"Daal & Chana",em:"🫘"},
+{id:10,name:"Daal Chana",unit:"1 KG",price:340,old:380,cat:"Daal & Chana",em:"🫘"},
+{id:11,name:"Cheeni - Sugar",unit:"5 KG",price:750,old:820,cat:"Chawal & Atta",em:"🍬"},
+{id:12,name:"Namak - Salt",unit:"1 KG",price:120,old:150,cat:"Masala",em:"🧂"},
+{id:13,name:"Lal Mirch Powder",unit:"500 Gram",price:650,old:720,cat:"Masala",em:"🌶️"},
+{id:14,name:"Haldi Powder",unit:"500 Gram",price:420,old:480,cat:"Masala",em:"🟡"},
+{id:15,name:"Surf Excel",unit:"1 KG",price:580,old:650,cat:"Ghar Ka Saman",em:"🧺"},
+{id:16,name:"Sabun - Soap",unit:"4 Pcs",price:480,old:540,cat:"Ghar Ka Saman",em:"🧼"},
+];
+let activeCat="All"; let cart=JSON.parse(localStorage.getItem("usama_cart")||"[]");
+const cats=["All","Nestle Pani","Chawal & Atta","Oil & Ghee","Daal & Chana","Masala","Ghar Ka Saman"];
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==="All"?"🏠 All":c}</div>`).join("");}
+function setCat(c){activeCat=c;renderCats();render();}
+function render(){const q=document.getElementById("searchInput").value.toLowerCase();const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("secTitle").innerText=activeCat==="All"?"💧 Nestle Pani - Sab Se Zyada Chalne Wala":activeCat;document.getElementById("grid").innerHTML=list.map(p=>`<div class="card ${p.hot?'hot':''}">${p.hot?'<div class="tag">🔥 BEST SELLER</div>':''}<div class="img">${p.em}</div><h3>${p.name}</h3><div class="unit">${p.unit}</div><div class="price">Rs ${p.price} <s>Rs ${p.old}</s></div><button onclick="addToCart(${p.id})">+ Add to Cart</button></div>`).join("");updateCartUI();}
+function addToCart(id){const f=cart.find(i=>i.id===id);if(f)f.qty++;else cart.push({id,qty:1});save();showToast("Cart me add ho gaya ✅");updateCartUI();if(window.innerWidth<600)openCart();}
+function changeQty(id,d){const f=cart.find(i=>i.id===id);if(!f)return;f.qty+=d;if(f.qty<=0)cart=cart.filter(i=>i.id!==id);save();updateCartUI();}
+function save(){localStorage.setItem("usama_cart",JSON.stringify(cart));}
+function updateCartUI(){document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);const box=document.getElementById("cartItems");if(!cart.length)box.innerHTML="<p style='text-align:center;padding:30px;color:#888'>Cart khaali hai<br>🛒 Pehle kuch add karo</p>";else box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="c-item"><div style="font-size:32px">${p.em}</div><div style="flex:1"><b style="font-size:14px">${p.name}</b><div>Rs ${p.price} x ${i.qty} = Rs ${p.price*i.qty}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button><button onclick="changeQty(${p.id},-${i.qty})" style="border:none;background:none;color:red">🗑️</button></div></div></div>`}).join("");const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub===0?0:(sub>=2000?0:100);document.getElementById("subTotal").innerText="Rs "+sub;document.getElementById("delFee").innerText=sub===0?"Rs 0":(del===0?"FREE":"Rs "+del);document.getElementById("grandTotal").innerText="Rs "+(sub+del);}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").style.display="block";updateCartUI();}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").style.display="none";}
+function showToast(t){const el=document.getElementById("toast");el.innerText=t;el.style.display="block";setTimeout(()=>el.style.display="none",2000);}
+function orderWhatsApp(){if(!cart.length)return showToast("Pehle cart me kuch add karo!");const name=document.getElementById("custName").value.trim();const phone=document.getElementById("custPhone").value.trim();const addr=document.getElementById("custAddr").value.trim();if(!name||!phone||!addr)return showToast("Naam, Phone aur Address zaroori hai!");const pay=document.getElementById("payMethod").value;let msg=`*NEW ORDER - Hafiz Usama Kiryana*%0A%0A*Naam:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Order:*%0A`;cart.forEach(i=>{const p=products.find(x=>x.id===i.id);msg+=`• ${p.name} x ${i.qty} = Rs ${p.price*i.qty}%0A`;});const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub>=2000?0:100;msg+=`%0A*Subtotal:* Rs ${sub}%0A*Delivery:* ${del===0?"FREE":"Rs "+del}%0A*Total:* Rs ${sub+del}`;window.open(`https://wa.me/923099047288?text=${msg}`,"_blank");cart=[];save();updateCartUI();closeCart();showToast("Order WhatsApp pe bhej diya ✅");}
+renderCats();render();
+</script>
+</body>
+</html>
