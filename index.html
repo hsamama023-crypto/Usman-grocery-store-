@@ -2,234 +2,372 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hafiz Usama Kiryana Store — Nestle Pani & Kiryana Home Delivery</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Epic Grill - Good Food | Great Mood - Gujranwala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--green:#0B7A43;--dark:#0F1B13;--muted:#667085;--line:#E9ECEF;--blue:#0077C8;--bg:#F7F8F7}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden}
-h1,h2,h3,b{font-family:'Plus Jakarta Sans',sans-serif}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes bubble{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.9}100%{transform:translateY(-110px) scale(1.4);opacity:0}}
-@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+:root{--gold:#FFD700;--gold2:#F5C518;--dark:#0E0A08;--card:#1A130F;--card2:#221A15;--muted:#A99E97;--line:#2E251E}
+body{font-family:'Inter',sans-serif;background:var(--dark);color:#fff;padding-bottom:90px;overflow-x:hidden}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}
+/* ===== REAL ANIMATIONS ===== */
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes steam{0%{transform:translateY(0) scale(1);opacity:0}20%{opacity:.8}100%{transform:translateY(-45px) scale(1.6);opacity:0}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.4)}50%{box-shadow:0 0 25px 5px rgba(255,215,0,.35)}}
+@keyframes shine{0%{left:-80%}100%{left:130%}}
 @keyframes bikeRide{0%{left:-140px}100%{left:110%}}
 @keyframes wheelSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-@keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes shine{0%{left:-80%}100%{left:130%}}
-@keyframes dropFall{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(80px);opacity:0}}
-.float{animation:floatY 3s ease-in-out infinite}
-.pulse{animation:pulseSoft 2.2s ease-in-out infinite}
-.top{background:#0F1B13;color:#fff;font-size:12.5px;padding:8px 10px;text-align:center}
-.top b{color:#FFC107}
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--dark)}
-.logo-icon{width:46px;height:46px;background:var(--green);border-radius:12px;display:grid;place-items:center;font-size:24px}
-.logo b{font-size:18px;line-height:1}.logo b span{color:var(--green)}
-.logo small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.6px}
-.search{flex:1;min-width:220px;display:flex;background:#F2F4F3;border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 16px}
-.search input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
-.search button{background:var(--dark);color:#fff;border:none;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer}
-.call{display:flex;align-items:center;gap:8px;background:#E9F7EF;color:var(--green);padding:10px 14px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
-.cartBtn{background:var(--dark);color:#fff;border:none;padding:11px 18px;border-radius:99px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
-.cartBtn i{width:20px;height:20px;background:#FFC107;color:#000;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+@keyframes popIn{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fireFlicker{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(3deg)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.float{animation:floatY 3.5s ease-in-out infinite}
+.glow{animation:glowPulse 2.5s ease-in-out infinite}
+.fire{animation:fireFlicker 1.2s ease-in-out infinite;display:inline-block}
+.pop{animation:popIn .4s ease}
+.slide-up{animation:slideUp .5s ease}
+.top{background:#7A1F1F;text-align:center;padding:8px;font-size:12px;font-weight:600;overflow:hidden;white-space:nowrap}
+.top span{display:inline-block;animation:marquee 18s linear infinite}
+.top b{color:#FFD700}
+.header{position:sticky;top:0;z-index:50;background:rgba(14,10,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.h-in{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:52px;height:52px;background:linear-gradient(135deg,#7A1F1F,#B91C1C);border-radius:14px;display:grid;place-items:center;font-size:26px;border:1px solid #8B2A2A;animation:floatY 4s ease-in-out infinite}
+.logo-txt b{font-family:'Playfair Display',serif;font-size:22px;line-height:1}
+.logo-txt b span{color:var(--gold2);font-style:italic}
+.logo-txt small{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.search{flex:1;min-width:200px;display:flex;background:#221A15;border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 16px}
+.search input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:14px}
+.search input::placeholder{color:#7A736D}
+.search button{background:var(--gold2);border:none;padding:10px 18px;border-radius:99px;font-weight:800;cursor:pointer;color:#000}
+.call-btn{background:#1A130F;border:1px solid var(--line);color:#fff;padding:10px 14px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
+.cart-btn{background:var(--gold2);color:#000;border:none;padding:11px 18px;border-radius:99px;font-weight:800;cursor:pointer;display:flex;gap:8px;align-items:center;position:relative;overflow:hidden}
+.cart-btn:after{content:"";position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.5s infinite}
+.cart-btn i{width:20px;height:20px;background:#000;color:#FFD700;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px}
 .wrap{max-width:1180px;margin:auto;padding:0 16px}
-.hero{margin:18px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-.hero-left{background:linear-gradient(135deg,#0B7A43,#0E9A55 55%,#12B76A);border-radius:24px;padding:28px;color:#fff;position:relative;overflow:hidden}
-.hero-left .pill{display:inline-flex;gap:6px;background:rgba(255,255,255,.18);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
-.hero-left h1{font-size:44px;line-height:.95;letter-spacing:-1.5px;margin:16px 0 10px}
-.hero-left h1 span{color:#FFC107}
-.hero-left p{color:rgba(255,255,255,.85);line-height:1.6;max-width:440px;font-size:15px}
-.hero-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn-white{background:#fff;color:#0B7A43;border:none;padding:13px 20px;border-radius:99px;font-weight:800;cursor:pointer;position:relative;overflow:hidden}
-.btn-white:after{content:"";position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.5s infinite}
-.btn-dark{background:#0F1B13;color:#fff;border:none;padding:13px 20px;border-radius:99px;font-weight:700;cursor:pointer}
-.hero-stats{display:flex;gap:22px;margin-top:22px}
-.hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:12px;color:rgba(255,255,255,.8)}
-.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.bubble{position:absolute;bottom:10px;background:rgba(255,255,255,.7);border-radius:50%;animation:bubble 3.5s linear infinite}
-.bubble:nth-child(1){left:20%;width:8px;height:8px}
-.bubble:nth-child(2){left:45%;width:12px;height:12px;animation-delay:.8s}
-.bubble:nth-child(3){left:65%;width:6px;height:6px;animation-delay:1.4s}
-.bubble:nth-child(4){left:80%;width:10px;height:10px;animation-delay:.4s}
-.wave-wrap{position:absolute;left:0;right:0;bottom:0;height:38px;overflow:hidden;opacity:.25}
-.wave{width:200%;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0,30 Q100,0 200,30 T400,30 T600,30 T800,30 T1000,30 T1200,30 V60 H0 Z' fill='white'/%3E%3C/svg%3E");background-size:600px 38px;animation:waveMove 3s linear infinite}
-.hero-right{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;position:relative;overflow:hidden}
-.hero-right-top{display:flex;justify-content:space-between;align-items:center}
-.hero-right-top h3{font-size:16px}.hero-right-top a{color:var(--green);font-size:13px;font-weight:700;text-decoration:none}
-.nestle-card{margin-top:14px;background:linear-gradient(135deg,#0077C8,#00A0E3);border-radius:18px;padding:18px;color:#fff;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
-.nestle-card .big{width:68px;height:68px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:36px;flex-shrink:0;position:relative;z-index:2}
-.nestle-card h4{font-size:18px;line-height:1.1}.nestle-card p{font-size:12px;opacity:.9;margin:4px 0}
-.nestle-card .price{font-size:22px;font-weight:800}.nestle-card .price s{font-size:13px;opacity:.7;font-weight:400}
-.nestle-card button{background:#FFC107;border:none;padding:10px 14px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:8px}
-.drop{position:absolute;top:0;width:6px;height:12px;background:rgba(255,255,255,.8);border-radius:50%;animation:dropFall 2.2s linear infinite}
-.drop:nth-child(1){left:30%}.drop:nth-child(2){left:60%;animation-delay:.7s}.drop:nth-child(3){left:85%;animation-delay:1.2s}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.mini{background:#F7F8F7;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer}
-.mini span{font-size:26px}.mini b{font-size:13px;display:block}.mini small{font-size:11px;color:var(--muted)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
-.cat{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer}
-.cat.active{background:var(--dark);color:#fff;border-color:var(--dark)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px}
-.sec-head h2{font-size:24px;letter-spacing:-.5px}.sec-head p{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.08)}
-.card-img{height:150px;display:grid;place-items:center;font-size:66px;background:linear-gradient(180deg,#F0FDF4,#fff);position:relative}
-.card-img.blue{background:linear-gradient(180deg,#E6F4FF,#fff)}
-.badge{position:absolute;top:10px;left:10px;background:#FF3B30;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;z-index:2}
-.badge.blue{background:#0077C8}
-.card-body{padding:14px}
-.card-body small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
-.card-body h3{font-size:15px;line-height:1.3;margin:5px 0;min-height:38px}
-.stars{color:#FFC107;font-size:12px}
-.price-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
-.price-row b{font-size:18px}.price-row s{color:#98A2B3;font-size:13px}.price-row span{background:#FFF3CD;color:#856404;font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px}
-.add{width:100%;background:var(--dark);color:#fff;border:none;padding:11px;border-radius:12px;font-weight:700;cursor:pointer}
-.add.blue{background:#0077C8}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
-.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
-.feat span{width:42px;height:42px;background:#E9F7EF;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
-.feat b{font-size:14px;display:block}.feat small{color:var(--muted);font-size:12px;line-height:1.5;display:block;margin-top:2px}
-.road{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:6px 0 18px;position:relative;overflow:hidden}
-.road-line{height:4px;background:repeating-linear-gradient(90deg,#D0D5DD 0 18px,transparent 18px 32px);margin-top:12px}
-.bike{position:absolute;top:6px;font-size:28px;animation:bikeRide 7s linear infinite}
-.bike .wheel{display:inline-block;animation:wheelSpin 1s linear infinite}
-.banner{background:#0F1B13;color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 22px}
-.banner h3{font-size:22px}.banner h3 span{color:#FFC107}.banner p{color:#D0D5DD;font-size:13px;margin-top:4px}
-.banner button{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:400px;background:#fff;z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
-.drawer.open{transform:translateX(0)}
-.d-head{padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.d-head button{border:none;background:#F2F4F3;padding:8px 12px;border-radius:99px;cursor:pointer;font-weight:700}
-.d-items{flex:1;overflow:auto;padding:14px}
-.c-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2F4F3}
-.c-item .em{width:52px;height:52px;background:#F7F8F7;border-radius:12px;display:grid;place-items:center;font-size:26px;flex-shrink:0}
-.qty{display:inline-flex;align-items:center;gap:10px;background:#F2F4F3;padding:4px;border-radius:99px;margin-top:8px}
-.qty button{width:26px;height:26px;border:none;background:#fff;border-radius:50%;cursor:pointer;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.d-foot{padding:16px;border-top:1px solid var(--line)}
-.d-foot input,.d-foot textarea,.d-foot select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:5px 0;font-size:14px;outline:none}
-.row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.total{font-size:18px;font-weight:800}
-.wa{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
-.call2{width:100%;background:var(--dark);color:#fff;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:8px}
-footer{background:#0F1B13;color:#fff;margin-top:22px;padding:28px 0 18px}
-.foot{max-width:1180px;margin:auto;padding:0 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
-.foot h4{margin-bottom:10px}.foot p,.foot a{color:#D0D5DD;font-size:13px;line-height:1.8;text-decoration:none;display:block}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F1B13;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:120;font-size:13px;font-weight:600}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-left h1{font-size:34px}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}.call{display:none}}
+.hero{margin:16px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.hero-left{background:radial-gradient(600px 300px at 20% 0%,#3A2415,transparent),linear-gradient(135deg,#1A0F0A,#0E0A08);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.steam{position:absolute;top:30px;right:40px;display:flex;gap:6px}
+.steam i{width:8px;height:22px;background:rgba(255,255,255,.5);border-radius:99px;display:block;animation:steam 2s infinite}
+.steam i:nth-child(2){animation-delay:.5s}.steam i:nth-child(3){animation-delay:1s}
+.hero-left .badge{display:inline-flex;background:#FFD700;color:#000;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.hero-left h1{font-size:52px;line-height:.9;letter-spacing:-1px;margin:14px 0 8px}
+.hero-left h1 span{color:var(--gold2);font-style:italic;font-family:'Playfair Display',serif}
+.hero-left p{color:#CFC8C2;line-height:1.6;font-size:14px;max-width:440px}
+.deal-box{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.deal{background:#fff;color:#000;border-radius:16px;padding:12px 16px;flex:1;min-width:150px;position:relative;overflow:hidden}
+.deal:after{content:"🔥";position:absolute;right:6px;top:6px;font-size:18px;animation:fireFlicker 1s infinite}
+.deal small{font-size:11px;font-weight:800;letter-spacing:1px;color:#B91C1C}
+.deal b{font-size:26px;display:block;line-height:1}.deal span{font-size:12px;color:#666}
+.deal button{margin-top:8px;width:100%;background:#000;color:#FFD700;border:none;padding:9px;border-radius:99px;font-weight:800;cursor:pointer}
+.hero-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-gold{background:var(--gold2);color:#000;border:none;padding:13px 22px;border-radius:99px;font-weight:800;cursor:pointer}
+.btn-dark{background:transparent;color:#fff;border:1px solid #4A3A2E;padding:13px 22px;border-radius:99px;font-weight:700;cursor:pointer}
+.hero-stats{display:flex;gap:22px;margin-top:18px;font-size:12px;color:var(--muted)}
+.hero-stats b{color:#fff;font-size:16px;display:block}
+/* BIKE ANIMATION */
+.bike-road{margin-top:18px;background:#1A130F;border:1px dashed #4A3A2E;border-radius:12px;height:52px;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 12px}
+.bike-road span{font-size:11px;color:#A99E97;font-weight:700}
+.bike{position:absolute;bottom:4px;font-size:28px;animation:bikeRide 7s linear infinite}
+.bike i{font-style:normal;display:inline-block;animation:wheelSpin 1s linear infinite}
+.hero-right{background:#1A130F;border:1px solid var(--line);border-radius:24px;padding:18px}
+.hero-right h3{font-size:16px;display:flex;justify-content:space-between}
+.hero-right h3 a{color:var(--gold2);font-size:12px;text-decoration:none}
+.best{margin-top:12px;background:linear-gradient(135deg,#7A1F1F,#B91C1C);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.best .em{width:60px;height:60px;background:#fff;border-radius:14px;display:grid;place-items:center;font-size:32px;flex-shrink:0;animation:floatY 3s infinite}
+.best h4{font-size:17px}.best p{font-size:12px;color:#FED7AA}
+.best button{background:#FFD700;border:none;padding:8px 14px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:8px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini div{background:#221A15;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;font-size:12px}
+.mini b{display:block;font-size:13px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:none;position:sticky;top:76px;background:var(--dark);z-index:40}
+.cat{white-space:nowrap;background:#221A15;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer;color:#E7E0DB;transition:.2s}
+.cat.active{background:var(--gold2);color:#000;border-color:var(--gold2);transform:scale(1.05)}
 </style>
 </head>
 <body>
-<div class="top">🚚 <b>FREE Delivery</b> Rs 2000+ ke order pe &nbsp; • &nbsp; 💧 Nestle Pani 30 Min Me &nbsp; • &nbsp; 📞 0309-9047288</div>
-<header class="nav"><div class="nav-in">
-<a class="logo" href="#"><div class="logo-icon">🛒</div><div><b>HAFIZ USAMA <span>KIRYANA</span></b><br><small>NESTLE PANI • HOME DELIVERY</small></div></a>
-<div class="search"><input id="searchInput" placeholder="Search karo... Nestle, Chawal, Oil, Daal..." oninput="render()"><button onclick="render()">Search</button></div>
-<div class="nav-actions"><a class="call" href="tel:03099047288">📞 0309-9047288</a><button class="cartBtn" onclick="openCart()">🛒 Cart <i id="cartCount">0</i></button></div>
+<div class="top"><span>🔥 PIZZA DEAL LIVE &nbsp;•&nbsp; Medium Rs 1000 &nbsp;•&nbsp; Large Rs 1500 &nbsp;•&nbsp; 📞 0313-7900864 &nbsp;•&nbsp; 🔥 PIZZA DEAL LIVE &nbsp;•&nbsp; Medium Rs 1000 &nbsp;•&nbsp; Large Rs 1500 &nbsp;•&nbsp; 📞 0313-7900864 &nbsp;•&nbsp;</span></div>
+<header class="header"><div class="h-in">
+<div style="display:flex;align-items:center;gap:11px"><div class="logo">🔥</div><div class="logo-txt"><b>Epic <span>Grill</span></b><br><small>GOOD FOOD | GREAT MOOD</small></div></div>
+<div class="search"><input id="searchInput" placeholder="Search... Pizza, Burger, Shawarma..." oninput="render()"><button onclick="render()">Search</button></div>
+<a class="call-btn" href="tel:03137900864">📞 0313-7900864</a>
+<button class="cart-btn" onclick="openCart()">🛒 Cart <i id="cartCount">0</i></button>
 </div></header>
 <div class="wrap">
 <div class="hero">
 <div class="hero-left">
-<div class="bubbles"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div>
-<div class="wave-wrap"><div class="wave"></div></div>
-<span class="pill">✨ Lahore ka No.1 Kiryana Store</span>
-<h1>Ghar ka Saman,<br><span>Ab Ghar Pe.</span></h1>
-<p>Nestle Pure Life Pani + Poora Kiryana — Wholesale rate pe, 30-45 minute me tumhare darwaze pe. Cash on Delivery available.</p>
-<div class="hero-btns"><button class="btn-white" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">💧 Nestle Pani Order Karo →</button><button class="btn-dark" onclick="setCat('Chawal & Atta')">Kiryana Dekho</button></div>
-<div class="hero-stats"><div><b>500+</b><span>Happy Customers</span></div><div><b>30 Min</b><span>Fast Delivery</span></div><div><b>4.9 ★</b><span>Rating</span></div></div>
+<div class="steam"><i></i><i></i><i></i></div>
+<span class="badge">⭐ BEST PIZZA IN TOWN • GUJRANWALA</span>
+<h1>Real Pizza,<br><span>Real Happiness.</span></h1>
+<p>Bigger Bites, Better Moments. Fresh ingredients, premium taste, garam garam grill se seedha tumhare paas.</p>
+<div class="deal-box">
+<div class="deal"><small>MEDIUM PIZZA</small><b>Rs. 1000</b><span>Any Flavour • Fresh Dough</span><button onclick="addDeal('Medium Pizza Deal',1000)">+ Add Deal</button></div>
+<div class="deal"><small>LARGE PIZZA</small><b>Rs. 1500</b><span>Any Flavour • Family Size</span><button onclick="addDeal('Large Pizza Deal',1500)">+ Add Deal</button></div>
+</div>
+<div class="hero-btns"><button class="btn-gold glow" onclick="document.getElementById('pizzaSec').scrollIntoView({behavior:'smooth'})">🍕 Pizza Order Karo →</button><button class="btn-dark" onclick="document.getElementById('burgerSec').scrollIntoView({behavior:'smooth'})">🍔 Burgers Dekho</button></div>
+<div class="hero-stats"><div><b>4.9 ★</b><span>Rating</span></div><div><b>30-40 Min</b><span>Delivery</span></div><div><b>100% Fresh</b><span>Daily Dough</span></div></div>
+<div class="bike-road"><span>🚚 Live Delivery • Rider nikal gaya hai...</span><div class="bike">🛵<i>⚙️</i></div></div>
 </div>
 <div class="hero-right">
-<div class="hero-right-top"><h3>🔥 Aaj ka Best Seller</h3><a href="#" onclick="setCat('Nestle Pani');return false">Sab Dekho →</a></div>
-<div class="nestle-card"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="big float">💧</div><div style="flex:1;position:relative;z-index:2"><h4>Nestle Pure Life</h4><p>19 Litre Gallon • Sealed • Original</p><div class="price">Rs 450 <s>Rs 550</s></div><button onclick="addToCart(1)">+ Add to Cart</button></div></div>
-<div class="mini-grid">
-<div class="mini" onclick="addToCart(2)"><span>💧</span><div><b>1.5 Litre Pack</b><small>Rs 540 • 6 Bottles</small></div></div>
-<div class="mini" onclick="addToCart(3)"><span>💧</span><div><b>500ml Pack</b><small>Rs 480 • 12 Bottles</small></div></div>
-<div class="mini" onclick="addToCart(5)"><span>🍚</span><div><b>Basmati Chawal</b><small>Rs 1,450 • 5 KG</small></div></div>
-<div class="mini" onclick="addToCart(7)"><span>🫗</span><div><b>Cooking Oil</b><small>Rs 2,750 • 5 Litre</small></div></div>
+<h3>🔥 Aaj ka Best Seller <a href="#" onclick="setCat('Pizza');return false">Sab Dekho →</a></h3>
+<div class="best"><div class="em">🍕</div><div style="flex:1"><h4>Epic Grill Special Pizza</h4><p>Chicken Steak • Cheese • Jalapeño • Mushroom</p><button onclick="addToCart(7,'Medium')">+ Add - Rs 1550</button></div></div>
+<div class="mini">
+<div><span>🍕</span><div><b>Tikka Pizza</b><span>Small Rs 650</span></div></div>
+<div><span>🍔</span><div><b>Zinger Burger</b><span>Rs 400</span></div></div>
+<div><span>🌯</span><div><b>Shawarma</b><span>Rs 250</span></div></div>
+<div><span>🍟</span><div><b>Loaded Fries</b><span>Rs 700</span></div></div>
 </div>
 </div>
 </div>
 <div class="cats" id="cats"></div>
-<div class="sec-head"><div><h2 id="secTitle">💧 Nestle Pani</h2><p id="secSub">Sab se zyada chalne wala saman</p></div><div style="font-size:13px;font-weight:700">Sort: Popular ▼</div></div>
+<!-- PART 2 YAHAN SE LAGEGA -->
+  <!-- ===== PIZZA SECTION ===== -->
+<div id="pizzaSec" class="slide-up">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">🍕 Pizza Menu</h2><p style="color:#A99E97;font-size:13px">Size select karo, price auto change hoga</p></div><span style="color:#FFD700;font-weight:700;font-size:13px">🔥 Hot & Fresh</span></div>
+<div class="grid" id="pizzaGrid"></div>
+</div>
+
+<!-- ===== APPETIZER ===== -->
+<div id="appetizerSec" style="margin-top:28px">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">🍗 Appetizer</h2><p style="color:#A99E97;font-size:13px">Shuru karo garam garam se</p></div><span style="font-size:12px;background:#221A15;padding:6px 12px;border-radius:99px">3 Items</span></div>
+<div class="grid" id="appetizerGrid"></div>
+</div>
+
+<!-- ===== BURGERS ===== -->
+<div id="burgerSec" style="margin-top:28px">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">🍔 Burgers</h2><p style="color:#A99E97;font-size:13px">Grill • Beef • Zinger • Patty - Sab kuch</p></div><span style="font-size:12px;background:#221A15;padding:6px 12px;border-radius:99px">22 Items</span></div>
+<div class="grid" id="burgerGrid"></div>
+</div>
+
+<!-- ===== SHAWARMA + WRAPS ===== -->
+<div id="shawarmaSec" style="margin-top:28px">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">🌯 Shawarma & Wraps</h2><p style="color:#A99E97;font-size:13px">Cheese, Olive, Plater - Full loaded</p></div><span style="font-size:12px;background:#221A15;padding:6px 12px;border-radius:99px">12 Items</span></div>
+<div class="grid" id="shawarmaGrid"></div>
+</div>
+
+<!-- ===== PRATHA + FRIES ===== -->
+<div id="prathaSec" style="margin-top:28px">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">🫓 Pratha & 🍟 Fries</h2><p style="color:#A99E97;font-size:13px">Desi swad, crispy fries</p></div><span style="font-size:12px;background:#221A15;padding:6px 12px;border-radius:99px">11 Items</span></div>
+<div class="grid" id="prathaGrid"></div>
+</div>
+
+<!-- ===== TEA + SHAKES + EXTRAS ===== -->
+<div id="drinksSec" style="margin-top:28px">
+<div style="display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px"><div><h2 style="font-size:26px">☕ Tea • 🥤 Shakes • ➕ Extras</h2><p style="color:#A99E97;font-size:13px">Meetha khatam karo, shake se</p></div><span style="font-size:12px;background:#221A15;padding:6px 12px;border-radius:99px">16 Items</span></div>
+<div class="grid" id="drinksGrid"></div>
+</div>
+
+<!-- ===== SEARCH RESULT (jab search karo) ===== -->
+<div id="searchSec" style="margin-top:28px;display:none">
+<h2 style="font-size:26px;margin-bottom:14px">🔍 Search Result</h2>
 <div class="grid" id="grid"></div>
-<div id="products"></div>
-<div class="features">
-<div class="feat"><span>🚚</span><div><b>30 Min Delivery</b><small>Lahore me tez tareen home delivery</small></div></div>
-<div class="feat"><span>💧</span><div><b>100% Original Nestle</b><small>Sealed gallon, koi milawat nahi</small></div></div>
-<div class="feat"><span>💰</span><div><b>Wholesale Rate</b><small>Bazar se sasta, ghar pe</small></div></div>
-<div class="feat"><span>💵</span><div><b>Cash on Delivery</b><small>Pehle saman dekho, phir paise do</small></div></div>
 </div>
-<div class="road"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>🛵 Rider nikal gaya hai...</span><span style="color:var(--green)">● LIVE • 30 Min Me Pohnchega</span></div><div class="bike">🛵<span class="wheel">🛞</span></div><div class="road-line"></div></div>
-<div class="banner"><div><h3>Bulk me chahiye? <span>Office / Dukan ke liye?</span></h3><p>19 Litre Gallon ka monthly plan lo aur har mahine bachao. WhatsApp karo!</p></div><button onclick="window.open('https://wa.me/923099047288?text=Salam! Mujhe Nestle Pani ka monthly plan chahiye','_blank')">📲 WhatsApp Karo</button></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#1A130F;border:1px solid #2E251E;border-radius:20px;overflow:hidden;transition:.25s;animation:popIn .3s ease}
+.card:hover{transform:translateY(-4px) scale(1.01);border-color:#4A3A2E;box-shadow:0 15px 30px rgba(0,0,0,.4)}
+.card-top{height:120px;display:grid;place-items:center;font-size:58px;background:linear-gradient(180deg,#2A1C12,#1A130F);position:relative}
+.card-top .tag{position:absolute;top:10px;left:10px;background:#B91C1C;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px}
+.card-top .tag.gold{background:#FFD700;color:#000}
+.card-top .float-em{animation:floatY 3s ease-in-out infinite}
+.card-body{padding:14px}
+.card-body small{color:#FFD700;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.card-body h3{font-size:16px;line-height:1.3;margin:5px 0}
+.card-body p{font-size:12px;color:#A99E97;line-height:1.5;min-height:36px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.size{padding:7px 11px;border-radius:99px;border:1px solid #2E251E;background:#221A15;color:#fff;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.size.active{background:var(--gold2);color:#000;border-color:var(--gold2);transform:scale(1.05)}
+.price-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.price-row b{font-size:19px;color:var(--gold2)}.price-row span{font-size:11px;background:#2A2A1A;color:#FFD700;padding:3px 7px;border-radius:99px;font-weight:700}
+.add{width:100%;background:var(--gold2);color:#000;border:none;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
+.add:active{transform:scale(.97)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.feat{background:#1A130F;border:1px solid #2E251E;border-radius:16px;padding:14px;display:flex;gap:10px}
+.feat span{font-size:22px}.feat b{font-size:13px;display:block}.feat small{color:#A99E97;font-size:12px}
+.review-card{background:#1A130F;border:1px solid #2E251E;border-radius:16px;padding:16px}
+.review-card b{font-size:14px}.review-card p{font-size:13px;color:#A99E97;line-height:1.6;margin-top:6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card-top{height:96px;font-size:44px}}
+</style>
+
+<div class="feats">
+<div class="feat"><span>🍕</span><div><b>Fresh Dough Daily</b><small>Roz taza dough, roz taza taste</small></div></div>
+<div class="feat"><span>🔥</span><div><b>Grill Taste</b><small>Asli grill wali khushboo</small></div></div>
+<div class="feat"><span>🚚</span><div><b>Takeaway & Delivery</b><small>Gujranwala me tez delivery</small></div></div>
+<div class="feat"><span>💵</span><div><b>Cash on Delivery</b><small>Pehle khana, phir paise</small></div></div>
 </div>
+
+<!-- REVIEWS -->
+<div style="margin:10px 0 22px"><h2 style="font-size:24px;margin-bottom:12px">⭐ Log Kya Kehte Hain?</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" class="review-grid">
+<div class="review-card"><div>⭐⭐⭐⭐⭐</div><b>Ahmed - Gujranwala</b><p>"Epic Grill Special pizza best hai! Cheese full, taste 10/10. Har hafte order karta hun."</p></div>
+<div class="review-card"><div>⭐⭐⭐⭐⭐</div><b>Fatima - Chanda Qila</b><p>"Zinger aur Shawarma Plater itna acha tha, family ne sab khatam kar diya. Delivery bhi fast thi."</p></div>
+<div class="review-card"><div>⭐⭐⭐⭐⭐</div><b>Usman - Jaleel Town</b><p>"Deal wali pizza 1000 me itni achi? Believe nahi hua. Ab to har Friday yahin se!"</p></div>
+</div></div>
+
+<div style="background:linear-gradient(135deg,#7A1F1F,#B91C1C);border-radius:20px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0"><div><h3 style="font-size:22px">Party / Bulk Order? 🎉</h3><p style="color:#FED7AA;font-size:13px;margin-top:4px">Office ya family ke liye 5+ pizza - Special discount milega!</p></div><button class="btn-gold" onclick="window.open('https://wa.me/923137900864?text=Salam! Mujhe bulk pizza order karna hai','_blank')">📲 WhatsApp Karo</button></div>
+</div>
+
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="drawer" id="drawer">
-<div class="d-head"><h3>🛒 Tumhara Cart</h3><button onclick="closeCart()">✕ Close</button></div>
+<div class="d-head"><h3>🛒 Tumhara Order</h3><button onclick="closeCart()">✕ Close</button></div>
 <div class="d-items" id="cartItems"></div>
 <div class="d-foot">
 <input id="custName" placeholder="👤 Apna Naam">
 <input id="custPhone" placeholder="📞 Phone - 03xx-xxxxxxx">
-<textarea id="custAddr" rows="2" placeholder="🏠 Poora Address..."></textarea>
+<textarea id="custAddr" rows="2" placeholder="🏠 Poora Address - Gujranwala..."></textarea>
 <select id="payMethod"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option></select>
 <div class="row"><span>Subtotal</span><span id="subTotal">Rs 0</span></div>
 <div class="row"><span>Delivery</span><span id="delFee">Rs 0</span></div>
 <div class="row total"><span>Total</span><span id="grandTotal">Rs 0</span></div>
 <button class="wa" onclick="orderWhatsApp()">📲 WhatsApp Pe Order Karo</button>
-<button class="call2" onclick="window.location.href='tel:03099047288'">📞 Call Karo - 0309-9047288</button>
+<button class="call2" onclick="window.location.href='tel:03137900864'">📞 Call Karo - 0313-7900864</button>
 </div>
 </div>
-<footer><div class="foot"><div><h4>🛒 HAFIZ USAMA KIRYANA STORE</h4><p>Nestle Pani + Poora Kiryana, ghar pe. Lahore ka apna store.</p><p style="margin-top:10px">⭐ 4.9 Rating • 500+ Customers</p></div><div><h4>Quick Links</h4><a href="#" onclick="setCat('Nestle Pani');return false">💧 Nestle Pani</a><a href="#" onclick="setCat('Chawal & Atta');return false">🍚 Chawal & Atta</a><a href="#" onclick="setCat('Oil & Ghee');return false">🫗 Oil & Ghee</a><a href="#" onclick="setCat('Daal & Chana');return false">🫘 Daal & Chana</a></div><div><h4>Contact</h4><p>📞 0309-9047288</p><p>📲 WhatsApp: 0309-9047288</p><p>📍 Lahore, Pakistan</p><p>🕐 Subha 8 - Raat 11</p></div></div><p style="text-align:center;font-size:12px;color:#667085;margin-top:20px">© 2026 Hafiz Usama Kiryana Store • Sab Haq Mehfooz Hain</p></footer>
+
+<style>
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:400px;background:#14100D;z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:translateX(0)}
+.d-head{padding:18px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.d-head button{border:none;background:#221A15;color:#fff;padding:8px 12px;border-radius:99px;cursor:pointer}
+.d-items{flex:1;overflow:auto;padding:14px}
+.c-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #221A15;animation:popIn .3s ease}
+.c-item .em{width:52px;height:52px;background:#221A15;border-radius:12px;display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.qty{display:inline-flex;align-items:center;gap:10px;background:#221A15;padding:4px;border-radius:99px;margin-top:8px}
+.qty button{width:26px;height:26px;border:none;background:#fff;border-radius:50%;cursor:pointer;font-weight:800}
+.d-foot{padding:16px;border-top:1px solid var(--line)}
+.d-foot input,.d-foot textarea,.d-foot select{width:100%;padding:12px;background:#221A15;border:1px solid var(--line);border-radius:12px;margin:5px 0;color:#fff;font-size:14px;outline:none}
+.row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.total{font-size:18px;font-weight:800}.row.total span:last-child{color:var(--gold2)}
+.wa{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.call2{width:100%;background:var(--gold2);color:#000;border:none;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}
+footer{background:#0A0706;border-top:1px solid var(--line);padding:24px 0 10px;margin-top:10px}
+.foot{max-width:1180px;margin:auto;padding:0 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.foot h4{margin-bottom:10px}.foot p,.foot a{color:#A99E97;font-size:13px;line-height:1.8;text-decoration:none;display:block}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,16,13,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:60}
+.bottom-nav button{background:none;border:none;color:#A99E97;font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav button.active{color:var(--gold2)}
+.bottom-nav span{font-size:20px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#FFD700;color:#000;padding:11px 18px;border-radius:99px;display:none;z-index:120;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-left h1{font-size:38px}.foot{grid-template-columns:1fr}.call-btn{display:none}.cats{top:72px}.review-grid{grid-template-columns:1fr !important}}
+</style>
+
+<footer><div class="foot"><div><h4>🔥 EPIC GRILL</h4><p>Good Food | Great Mood<br>Real Pizza, Real Happiness</p><p style="margin-top:10px">⭐ 4.9 Rating • Best Pizza In Town</p></div><div><h4>Quick Links</h4><a href="#" onclick="document.getElementById('pizzaSec').scrollIntoView({behavior:'smooth'});return false">🍕 Pizza</a><a href="#" onclick="document.getElementById('burgerSec').scrollIntoView({behavior:'smooth'});return false">🍔 Burgers</a><a href="#" onclick="document.getElementById('shawarmaSec').scrollIntoView({behavior:'smooth'});return false">🌯 Shawarma</a><a href="#" onclick="document.getElementById('prathaSec').scrollIntoView({behavior:'smooth'});return false">🫓 Pratha</a></div><div><h4>Contact</h4><p>📞 0313-7900864</p><p>📞 0321-1374666</p><p>📍 Chanda Qila, Jaleel Town, Near Zainab Masjid, Gujranwala</p><p>🕐 Roz Open - Late Night Tak</p></div></div><p style="text-align:center;font-size:12px;color:#667085;margin-top:18px">© 2026 Epic Grill Gujranwala • Eat • Enjoy • Repeat</p></footer>
+<div class="bottom-nav">
+<button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
+<button onclick="document.getElementById('pizzaSec').scrollIntoView({behavior:'smooth'})"><span>🍕</span>Pizza</button>
+<button onclick="document.getElementById('burgerSec').scrollIntoView({behavior:'smooth'})"><span>🍔</span>Burgers</button>
+<button onclick="document.getElementById('shawarmaSec').scrollIntoView({behavior:'smooth'})"><span>🌯</span>Shawarma</button>
+<button onclick="openCart()"><span>🛒</span>Cart (<span id="cartCount2">0</span>)</button>
+</div>
 <div class="toast" id="toast"></div>
-<script>
+<!-- PART 3 YAHAN SE LAGEGA -->
+  <script>
 const products=[
-{id:1,name:"Nestle Pure Life - 19L Gallon",unit:"19 Litre • Gallon",price:450,old:550,cat:"Nestle Pani",em:"💧",tag:"BEST SELLER",blue:true},
-{id:2,name:"Nestle Pure Life - 1.5L",unit:"1.5 Litre • 6 Bottles",price:540,old:620,cat:"Nestle Pani",em:"💧",tag:"POPULAR",blue:true},
-{id:3,name:"Nestle Pure Life - 500ml",unit:"500ml • 12 Bottles",price:480,old:540,cat:"Nestle Pani",em:"💧",tag:"-11%",blue:true},
-{id:4,name:"Nestle Pure Life - 330ml",unit:"330ml • 12 Bottles",price:380,old:430,cat:"Nestle Pani",em:"💧",blue:true},
-{id:5,name:"Super Basmati Chawal",unit:"5 KG Bag • Premium",price:1450,old:1650,cat:"Chawal & Atta",em:"🍚",tag:"-12%"},
-{id:6,name:"Atta - Fine",unit:"10 KG Bag",price:1150,old:1300,cat:"Chawal & Atta",em:"🌾"},
-{id:7,name:"Cooking Oil",unit:"5 Litre • Premium",price:2750,old:2950,cat:"Oil & Ghee",em:"🫗",tag:"BEST"},
-{id:8,name:"Desi Ghee",unit:"1 KG • Pure",price:1850,old:2100,cat:"Oil & Ghee",em:"🧈"},
-{id:9,name:"Daal Masoor",unit:"1 KG",price:380,old:420,cat:"Daal & Chana",em:"🫘"},
-{id:10,name:"Daal Chana",unit:"1 KG",price:340,old:380,cat:"Daal & Chana",em:"🫘"},
-{id:11,name:"Cheeni - Sugar",unit:"5 KG",price:750,old:820,cat:"Chawal & Atta",em:"🍬"},
-{id:12,name:"Namak - Salt",unit:"1 KG • Iodized",price:120,old:150,cat:"Masala",em:"🧂"},
-{id:13,name:"Lal Mirch Powder",unit:"500 Gram",price:650,old:720,cat:"Masala",em:"🌶️"},
-{id:14,name:"Haldi Powder",unit:"500 Gram",price:420,old:480,cat:"Masala",em:"🟡"},
-{id:15,name:"Surf Excel",unit:"1 KG",price:580,old:650,cat:"Ghar Ka Saman",em:"🧺"},
-{id:16,name:"Sabun - Soap Pack",unit:"4 Pcs",price:480,old:540,cat:"Ghar Ka Saman",em:"🧼"},
+{id:1,name:"Tikka Pizza",desc:"Onion, Sauce Tikka, Chicken Capsicum Cheese",cat:"Pizza",em:"🍕",tag:"BEST SELLER",sizes:{Small:650,Medium:1450,Large:2050,Full:2450}},
+{id:2,name:"Fajita Pizza",desc:"Black Olive, Tomato, Cheese, Chicken, Pizza Sauce",cat:"Pizza",em:"🍕",sizes:{Small:700,Medium:1500,Large:2100,Full:2500}},
+{id:3,name:"Crown Crust Pizza",desc:"Black Olive, Mushroom, Onion, Capsicum, Cheese, Chicken",cat:"Pizza",em:"👑",tag:"PREMIUM",sizes:{Medium:1700,Large:2200,Family:2800}},
+{id:4,name:"Creamy Chicken Tikka",desc:"Pizza Sauce, Chicken, Cheese, Cream, Capsicum, Black Olive",cat:"Pizza",em:"🍕",sizes:{Small:750,Medium:1550,Large:2150,Full:2520}},
+{id:5,name:"Chicken Kabab Pizza",desc:"Chicken, Cheese, Pizza Sauce, Kabab, Tomato",cat:"Pizza",em:"🍕",sizes:{Small:750,Medium:1550,Large:2150,Full:2520}},
+{id:6,name:"Cheese Pizza",desc:"Chicken, Cheese, Pizza Sauce, Kabab, Tomato",cat:"Pizza",em:"🧀",sizes:{Small:600,Medium:1300}},
+{id:7,name:"Epic Grill Special",desc:"Chicken Steak, Pizza Sauce, Cheese, Black Olive, Mushroom, Jalapeño",cat:"Pizza",em:"🔥",tag:"SIGNATURE",sizes:{Small:750,Medium:1550,Large:2150,Full:2520}},
+{id:8,name:"Cheese Stick Pizza",desc:"Cheese, Onion, Capsicum, Black Olive, Chicken",cat:"Pizza",em:"🧀",sizes:{Small:750,Medium:1550}},
+{id:9,name:"Wings 8 Pice",desc:"Crispy hot wings - 8 pcs",cat:"Appetizer",em:"🍗",price:600},
+{id:10,name:"Nuggets 8 Pice",desc:"Golden chicken nuggets - 8 pcs",cat:"Appetizer",em:"🍗",price:500},
+{id:11,name:"Hot Shots 8 Pice",desc:"Spicy hot shots - 8 pcs",cat:"Appetizer",em:"🌶️",price:650,tag:"SPICY"},
+{id:12,name:"Grill Chicken Burger",desc:"Grill chicken patty, sauce, fresh bun",cat:"Burgers",em:"🍔",price:550,tag:"POPULAR"},
+{id:13,name:"B.B.Q Grill Chicken Burger",desc:"Smoky BBQ grill chicken",cat:"Burgers",em:"🍔",price:700},
+{id:14,name:"Mushroom Grill Chicken Burger",desc:"Mushroom + grill chicken",cat:"Burgers",em:"🍔",price:950},
+{id:15,name:"Extra Cheese Grill Chicken Burger",desc:"Double cheese blast",cat:"Burgers",em:"🧀",price:850},
+{id:16,name:"Jalapeño Spicy Grill Burger",desc:"Spicy jalapeño kick",cat:"Burgers",em:"🌶️",price:780},
+{id:17,name:"Beef Grill Burger",desc:"Juicy beef grill patty",cat:"Burgers",em:"🍔",price:580},
+{id:18,name:"Beef Grill Double Decker",desc:"Double beef patty",cat:"Burgers",em:"🍔",price:780},
+{id:19,name:"Beef Grill Mushroom",desc:"Beef + mushroom",cat:"Burgers",em:"🍔",price:950},
+{id:20,name:"Beef Grill Jalapeño",desc:"Beef + jalapeño",cat:"Burgers",em:"🍔",price:650},
+{id:21,name:"Beef Grill Extra Cheese",desc:"Beef + extra cheese",cat:"Burgers",em:"🧀",price:980},
+{id:22,name:"Patty Burger",desc:"Classic patty burger",cat:"Burgers",em:"🍔",price:400},
+{id:23,name:"Patty Burger With Cheese",desc:"Patty + cheese slice",cat:"Burgers",em:"🧀",price:500},
+{id:24,name:"Double Patty Burger",desc:"Double patty",cat:"Burgers",em:"🍔",price:530},
+{id:25,name:"Zinger Burger",desc:"Crispy zinger, mayo",cat:"Burgers",em:"🍔",price:400,tag:"BEST SELLER"},
+{id:26,name:"Zinger Cheese Burger",desc:"Zinger + cheese",cat:"Burgers",em:"🧀",price:500},
+{id:27,name:"Zinger Jumbo",desc:"Big jumbo zinger",cat:"Burgers",em:"🍔",price:750},
+{id:28,name:"Chicken Burger",desc:"Classic chicken burger",cat:"Burgers",em:"🍔",price:300},
+{id:29,name:"Chicken Burger Cheese",desc:"Chicken + cheese",cat:"Burgers",em:"🧀",price:400},
+{id:30,name:"Bun Kabab Burger",desc:"Desi bun kabab style",cat:"Burgers",em:"🍔",price:200},
+{id:31,name:"Shawarma Regular",desc:"Classic shawarma",cat:"Shawarma",em:"🌯",price:250,tag:"BEST SELLER"},
+{id:32,name:"Shawarma Cheese",desc:"Shawarma + cheese",cat:"Shawarma",em:"🌯",price:350},
+{id:33,name:"Shawarma Olive",desc:"Shawarma + olive",cat:"Shawarma",em:"🌯",price:380},
+{id:34,name:"Shawarma Olive & Cheese",desc:"Olive + cheese combo",cat:"Shawarma",em:"🌯",price:450},
+{id:35,name:"Shawarma Plater",desc:"Full plater",cat:"Shawarma",em:"🍽️",price:650},
+{id:36,name:"Shawarma Plater Cheese",desc:"Plater + cheese",cat:"Shawarma",em:"🍽️",price:850},
+{id:37,name:"Shawarma Plater Olive & Cheese",desc:"Full loaded plater",cat:"Shawarma",em:"🍽️",price:1000,tag:"FULL LOADED"},
+{id:38,name:"Grill Chicken Wrap",desc:"Grill chicken wrap",cat:"Wraps",em:"🌯",price:650},
+{id:39,name:"Grill Beef Wrap",desc:"Grill beef wrap",cat:"Wraps",em:"🌯",price:750},
+{id:40,name:"Crunch Wrap",desc:"Crunchy wrap",cat:"Wraps",em:"🌯",price:500},
+{id:41,name:"Zinger Wrap",desc:"Zinger wrap",cat:"Wraps",em:"🌯",price:500},
+{id:42,name:"Quesadilla Epic Grill",desc:"Cheesy quesadilla",cat:"Wraps",em:"🧀",price:750,tag:"CHEF SPECIAL"},
+{id:43,name:"Zinger Pratha",desc:"Zinger + pratha",cat:"Pratha",em:"🫓",price:400},
+{id:44,name:"Zinger Pratha Cheese",desc:"Zinger pratha + cheese",cat:"Pratha",em:"🫓",price:500},
+{id:45,name:"Grill Pratha",desc:"Grill chicken pratha",cat:"Pratha",em:"🫓",price:650,tag:"POPULAR"},
+{id:46,name:"Pratha Plater",desc:"Pratha plater",cat:"Pratha",em:"🍽️",price:800},
+{id:47,name:"Pratha Plater Olive & Cheese",desc:"Loaded pratha plater",cat:"Pratha",em:"🍽️",price:1250},
+{id:48,name:"Malai Boti Pratha",desc:"Malai boti + pratha",cat:"Pratha",em:"🫓",price:400},
+{id:49,name:"Fries Regular",desc:"Golden crispy fries",cat:"Fries",em:"🍟",price:250},
+{id:50,name:"Fries Half",desc:"Half fries",cat:"Fries",em:"🍟",price:150},
+{id:51,name:"Garlic Sauce Fries",desc:"Fries + garlic sauce",cat:"Fries",em:"🍟",price:350},
+{id:52,name:"Garlic Sauce Fries Half",desc:"Half + garlic sauce",cat:"Fries",em:"🍟",price:200},
+{id:53,name:"Loaded Fries - Cheese Chicken",desc:"Cheese + chicken topping loaded",cat:"Fries",em:"🍟",price:700,tag:"LOADED"},
+{id:54,name:"Cardamom Tea",desc:"Elaichi chai",cat:"Tea",em:"☕",price:150},
+{id:55,name:"Chocolate Tea",desc:"Chocolate chai",cat:"Tea",em:"☕",price:250},
+{id:56,name:"Milke Coffee",desc:"Milk coffee",cat:"Tea",em:"☕",price:250},
+{id:57,name:"Chocolate Coffee",desc:"Chocolate coffee",cat:"Tea",em:"☕",price:350},
+{id:58,name:"Cold Coffee",desc:"Chilled cold coffee",cat:"Tea",em:"🧋",price:650},
+{id:59,name:"Coco Shake",desc:"Coco ice cream shake",cat:"Shakes",em:"🥤",price:750},
+{id:60,name:"Barzz Shake",desc:"Barzz shake",cat:"Shakes",em:"🥤",price:750},
+{id:61,name:"Nuts Shake",desc:"Nuts shake",cat:"Shakes",em:"🥤",price:750},
+{id:62,name:"Oreo Shake",desc:"Oreo shake",cat:"Shakes",em:"🥤",price:600,tag:"FAVOURITE"},
+{id:63,name:"Mars Shake",desc:"Mars shake",cat:"Shakes",em:"🥤",price:750},
+{id:64,name:"Dairy Milk Shake",desc:"Dairy milk shake",cat:"Shakes",em:"🥤",price:750},
+{id:65,name:"Mint Margarita",desc:"Fresh mint margarita",cat:"Shakes",em:"🍹",price:120},
+{id:66,name:"Extra Dips",desc:"Extra dip sauce",cat:"Extras",em:"🥣",price:70},
+{id:67,name:"Extra Cheese Slice",desc:"Extra cheese slice",cat:"Extras",em:"🧀",price:100},
+{id:68,name:"Extra Bread",desc:"Extra bread",cat:"Extras",em:"🍞",price:50},
+{id:69,name:"Extra Pratha",desc:"Extra pratha",cat:"Extras",em:"🫓",price:80},
 ];
-let activeCat="Nestle Pani";let cart=JSON.parse(localStorage.getItem("usama_cart")||"[]");
-const cats=["Nestle Pani","Chawal & Atta","Oil & Ghee","Daal & Chana","Masala","Ghar Ka Saman","All"];
-function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==="Nestle Pani"?"💧 "+c:c==="All"?"🏠 All":c}</div>`).join("");}
-function setCat(c){activeCat=c;renderCats();render();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
-function render(){const q=document.getElementById("searchInput").value.toLowerCase();const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("secTitle").innerText=activeCat==="All"?"🛒 Sab Products":activeCat==="Nestle Pani"?"💧 Nestle Pani":activeCat;document.getElementById("secSub").innerText=activeCat==="Nestle Pani"?"Sab se zyada chalne wala saman":list.length+" products available";document.getElementById("grid").innerHTML=list.map(p=>`<div class="card"><div class="card-img ${p.blue?'blue':''}">${p.tag?`<span class="badge ${p.blue?'blue':''}">${p.tag}</span>`:''}<span class="${p.blue?'float':''}">${p.em}</span></div><div class="card-body"><small>${p.cat}</small><h3>${p.name}</h3><div class="stars">★★★★★ <span style="color:#667085">4.9 (120)</span></div><div style="font-size:12px;color:#667085;margin-top:4px">${p.unit}</div><div class="price-row"><b>Rs ${p.price}</b><s>Rs ${p.old}</s><span>SAVE Rs ${p.old-p.price}</span></div><button class="add ${p.blue?'blue':''}" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>`).join("")||"<p>Koi product nahi mila</p>";updateCartUI();}
-function addToCart(id){const f=cart.find(i=>i.id===id);if(f)f.qty++;else cart.push({id,qty:1});save();showToast("✅ Cart me add ho gaya");updateCartUI();}
-function changeQty(id,d){const f=cart.find(i=>i.id===id);if(!f)return;f.qty+=d;if(f.qty<=0)cart=cart.filter(i=>i.id!==id);save();updateCartUI();}
-function save(){localStorage.setItem("usama_cart",JSON.stringify(cart));}
-function updateCartUI(){document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);const box=document.getElementById("cartItems");if(!cart.length)box.innerHTML="<div style='text-align:center;padding:40px 10px'><div style='font-size:48px'>🛒</div><b>Cart khaali hai</b><p style='color:#667085;font-size:13px;margin-top:6px'>Pehle Nestle Pani ya Kiryana add karo</p></div>";else box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="c-item"><div class="em">${p.em}</div><div style="flex:1"><b style="font-size:14px">${p.name}</b><div style="font-size:12px;color:#667085">${p.unit}</div><div style="font-size:13px;margin-top:4px">Rs ${p.price} × ${i.qty} = <b>Rs ${p.price*i.qty}</b></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button><button onclick="changeQty(${p.id},-${i.qty})" style="background:none;box-shadow:none;color:#FF3B30">🗑️</button></div></div></div>`}).join("");const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub===0?0:(sub>=2000?0:100);document.getElementById("subTotal").innerText="Rs "+sub;document.getElementById("delFee").innerText=sub===0?"Rs 0":(del===0?"FREE 🎉":"Rs "+del);document.getElementById("grandTotal").innerText="Rs "+(sub+del);}
+let activeCat="All";let cart=JSON.parse(localStorage.getItem("epic_cart")||"[]");let selectedSize={};
+const cats=["Pizza","Appetizer","Burgers","Shawarma","Wraps","Pratha","Fries","Tea","Shakes","Extras","All"];
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==="Pizza"?"🍕 Pizza":c==="Burgers"?"🍔 Burgers":c==="Shawarma"?"🌯 Shawarma":c==="Pratha"?"🫓 Pratha":c==="Fries"?"🍟 Fries":c==="Tea"?"☕ Tea":c==="Shakes"?"🥤 Shakes":c==="Wraps"?"🌯 Wraps":c==="Appetizer"?"🍗 Appetizer":c==="Extras"?"➕ Extras":c==="All"?"🏠 All":c}</div>`).join("");}
+function setCat(c){activeCat=c;renderCats();render();if(c==="Pizza")document.getElementById('pizzaSec').scrollIntoView({behavior:'smooth'});if(c==="Burgers")document.getElementById('burgerSec').scrollIntoView({behavior:'smooth'});if(c==="Shawarma")document.getElementById('shawarmaSec').scrollIntoView({behavior:'smooth'});if(c==="Pratha")document.getElementById('prathaSec').scrollIntoView({behavior:'smooth'});}
+function getPrice(p){if(p.sizes){const sz=selectedSize[p.id]||Object.keys(p.sizes)[1]||Object.keys(p.sizes)[0];return p.sizes[sz];}return p.price;}
+function getSizeLabel(p){if(p.sizes)return selectedSize[p.id]||Object.keys(p.sizes)[1]||Object.keys(p.sizes)[0];return "";}
+function cardHTML(p){let sizeBtns="";if(p.sizes){sizeBtns=`<div class="sizes">${Object.keys(p.sizes).map(s=>`<button class="size ${(selectedSize[p.id]||Object.keys(p.sizes)[1]||Object.keys(p.sizes)[0])===s?'active':''}" onclick="selectSize(${p.id},'${s}')">${s} - ${p.sizes[s]}</button>`).join("")}</div>`;}return `<div class="card"><div class="card-top">${p.tag?`<span class="tag ${p.tag==='SIGNATURE'||p.tag==='PREMIUM'?'gold':''}">${p.tag}</span>`:''}<span class="float-em">${p.em}</span></div><div class="card-body"><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p>${sizeBtns}<div class="price-row"><b>Rs ${getPrice(p)}</b>${p.sizes?`<span>${getSizeLabel(p)}</span>`:''}</div><button class="add" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>`;}
+function render(){
+const q=document.getElementById("searchInput").value.toLowerCase().trim();
+if(q){
+document.getElementById('searchSec').style.display='block';
+const list=products.filter(p=>p.name.toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=list.map(cardHTML).join("")||"<p style='grid-column:1/-1;text-align:center;color:#999;padding:30px'>Koi item nahi mila</p>";
+}else{
+document.getElementById('searchSec').style.display='none';
+document.getElementById("pizzaGrid").innerHTML=products.filter(p=>p.cat==="Pizza").map(cardHTML).join("");
+document.getElementById("appetizerGrid").innerHTML=products.filter(p=>p.cat==="Appetizer").map(cardHTML).join("");
+document.getElementById("burgerGrid").innerHTML=products.filter(p=>p.cat==="Burgers").map(cardHTML).join("");
+document.getElementById("shawarmaGrid").innerHTML=products.filter(p=>p.cat==="Shawarma"||p.cat==="Wraps").map(cardHTML).join("");
+document.getElementById("prathaGrid").innerHTML=products.filter(p=>p.cat==="Pratha"||p.cat==="Fries").map(cardHTML).join("");
+document.getElementById("drinksGrid").innerHTML=products.filter(p=>p.cat==="Tea"||p.cat==="Shakes"||p.cat==="Extras").map(cardHTML).join("");
+}
+updateCartUI();
+}
+function selectSize(id,size){selectedSize[id]=size;render();}
+function addDeal(name,price){cart.push({id:1000+Date.now(),name:name,size:"Deal",price:price,qty:1,em:"🍕",isDeal:true});save();showToast("✅ Deal add ho gayi!");updateCartUI();}
+function addToCart(id,size){const p=products.find(x=>x.id===id);if(p.sizes){const sz=size||selectedSize[id]||Object.keys(p.sizes)[1]||Object.keys(p.sizes)[0];const key=id+"_"+sz;const f=cart.find(i=>i.key===key);if(f)f.qty++;else cart.push({key:key,id:id,name:p.name,size:sz,price:p.sizes[sz],qty:1,em:p.em});}else{const f=cart.find(i=>i.id===id&&!i.key);if(f)f.qty++;else cart.push({id:id,name:p.name,size:"",price:p.price,qty:1,em:p.em});}save();showToast("✅ "+p.name+" add ho gaya");updateCartUI();}
+function changeQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);save();updateCartUI();}
+function save(){localStorage.setItem("epic_cart",JSON.stringify(cart));}
+function updateCartUI(){const totalQty=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("cartCount").innerText=totalQty;document.getElementById("cartCount2").innerText=totalQty;const box=document.getElementById("cartItems");if(!cart.length)box.innerHTML="<div style='text-align:center;padding:40px 10px'><div style='font-size:48px'>🛒</div><b>Cart khaali hai</b><p style='color:#A99E97;font-size:13px;margin-top:6px'>Pehle Pizza ya Burger add karo</p></div>";else box.innerHTML=cart.map((i,idx)=>`<div class="c-item"><div class="em">${i.em}</div><div style="flex:1"><b style="font-size:14px">${i.name}</b><div style="font-size:12px;color:#A99E97">${i.size?i.size+" • ":""}Rs ${i.price}</div><div style="font-size:13px;margin-top:4px">Rs ${i.price} × ${i.qty} = <b style="color:#FFD700">Rs ${i.price*i.qty}</b></div><div class="qty"><button onclick="changeQty(${idx},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${idx},1)">+</button><button onclick="changeQty(${idx},-${i.qty})" style="background:none;box-shadow:none;color:#FF6B6B">🗑️</button></div></div></div>`).join("");const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);const del=sub===0?0:(sub>=2500?0:150);document.getElementById("subTotal").innerText="Rs "+sub;document.getElementById("delFee").innerText=sub===0?"Rs 0":(del===0?"FREE 🎉":"Rs "+del);document.getElementById("grandTotal").innerText="Rs "+(sub+del);}
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").style.display="block";updateCartUI();}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").style.display="none";}
 function showToast(t){const el=document.getElementById("toast");el.innerText=t;el.style.display="block";setTimeout(()=>el.style.display="none",2200);}
-async function orderWhatsApp(){
-if(!cart.length) return showToast("Pehle cart me kuch add karo!");
-const name=document.getElementById("custName").value.trim();
-const phone=document.getElementById("custPhone").value.trim();
-const addr=document.getElementById("custAddr").value.trim();
-if(!name||!phone||!addr) return showToast("Naam, Phone aur Address zaroori hai!");
-const pay=document.getElementById("payMethod").value;
-try{
-const res=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,address:addr,cart,payment:pay})});
-const data=await res.json();
-if(data.success){window.open(data.whatsapp,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order #"+data.order_id+" save ho gaya!");return;}
-}catch(e){}
-let msg=`*NEW ORDER - Hafiz Usama Kiryana*%0A%0A*Naam:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Order:*%0A`;
-cart.forEach(i=>{const p=products.find(x=>x.id===i.id);msg+=`• ${p.name} x ${i.qty} = Rs ${p.price*i.qty}%0A`;});
-const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub>=2000?0:100;
-msg+=`%0A*Subtotal:* Rs ${sub}%0A*Delivery:* ${del===0?"FREE":"Rs "+del}%0A*Total:* Rs ${sub+del}`;
-window.open(`https://wa.me/923099047288?text=${msg}`,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order WhatsApp pe bhej diya!");
-}
+function orderWhatsApp(){if(!cart.length)return showToast("Pehle cart me kuch add karo!");const name=document.getElementById("custName").value.trim();const phone=document.getElementById("custPhone").value.trim();const addr=document.getElementById("custAddr").value.trim();if(!name||!phone||!addr)return showToast("Naam, Phone aur Address zaroori hai!");const pay=document.getElementById("payMethod").value;let msg=`*NEW ORDER - Epic Grill*%0A%0A*Naam:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Order:*%0A`;cart.forEach(i=>{msg+=`• ${i.name} ${i.size?`(${i.size})`:''} x ${i.qty} = Rs ${i.price*i.qty}%0A`;});const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);const del=sub>=2500?0:150;msg+=`%0A*Subtotal:* Rs ${sub}%0A*Delivery:* ${del===0?"FREE":"Rs "+del}%0A*Total:* Rs ${sub+del}`;window.open(`https://wa.me/923137900864?text=${msg}`,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order WhatsApp pe bhej diya!");}
 renderCats();render();
 </script>
 </body>
