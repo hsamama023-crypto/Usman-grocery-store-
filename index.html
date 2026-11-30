@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,116 +10,105 @@
 :root{--green:#0B7A43;--dark:#0F1B13;--muted:#667085;--line:#E9ECEF;--blue:#0077C8;--bg:#F7F8F7}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden}
 h1,h2,h3,b{font-family:'Plus Jakarta Sans',sans-serif}
-
-/* ===== REAL ANIMATIONS ===== */
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes bubble{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.9}100%{transform:translateY(-110px) scale(1.4);opacity:0}}
 @keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes bikeRide{0%{left:-120px}100%{left:110%}}
+@keyframes bikeRide{0%{left:-140px}100%{left:110%}}
 @keyframes wheelSpin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-@keyframes dropFall{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(90px);opacity:0}}
 @keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes shine{0%{left:-80%}100%{left:130%}}
-@keyframes flyToCart{0%{transform:scale(1);opacity:1}100%{transform:translate(60vw,-40vh) scale(.2);opacity:0}}
-
+@keyframes dropFall{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(80px);opacity:0}}
 .float{animation:floatY 3s ease-in-out infinite}
 .pulse{animation:pulseSoft 2.2s ease-in-out infinite}
-
-/* Water bubbles container */
-.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.bubble{position:absolute;bottom:10px;background:rgba(255,255,255,.7);border-radius:50%;animation:bubble 3.5s linear infinite}
-.bubble:nth-child(1){left:20%;width:8px;height:8px;animation-delay:0s}
-.bubble:nth-child(2){left:45%;width:12px;height:12px;animation-delay:.8s;animation-duration:4s}
-.bubble:nth-child(3){left:65%;width:6px;height:6px;animation-delay:1.4s}
-.bubble:nth-child(4){left:80%;width:10px;height:10px;animation-delay:.4s;animation-duration:3s}
-.bubble:nth-child(5){left:32%;width:7px;height:7px;animation-delay:2s}
-
-/* Wave */
-.wave-wrap{position:absolute;left:0;right:0;bottom:0;height:38px;overflow:hidden;opacity:.25}
-.wave{width:200%;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0 10 Q15 0 30 10 T60 10 T90 10 T120 10 V20 H0 Z' fill='white'/%3E%3C/svg%3E") repeat-x;animation:waveMove 3s linear infinite}
-
-/* Road + Bike */
-.road{position:relative;height:34px;background:#E9ECEF;border-radius:99px;overflow:hidden;margin-top:14px}
-.road-line{position:absolute;top:50%;left:0;right:0;border-top:2px dashed #98A2B3}
-.bike{position:absolute;top:2px;font-size:26px;animation:bikeRide 7s linear infinite}
-.bike span{display:inline-block;animation:floatY .4s ease-in-out infinite}
-
-/* TOP */
 .top{background:#0F1B13;color:#fff;font-size:12.5px;padding:8px 10px;text-align:center}
 .top b{color:#FFC107}
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1180px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--dark)}
-.logo-icon{width:46px;height:46px;background:var(--green);border-radius:12px;display:grid;place-items:center;font-size:24px;animation:floatY 3s ease-in-out infinite}
+.logo-icon{width:46px;height:46px;background:var(--green);border-radius:12px;display:grid;place-items:center;font-size:24px}
 .logo b{font-size:18px;line-height:1}.logo b span{color:var(--green)}
 .logo small{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.6px}
 .search{flex:1;min-width:220px;display:flex;background:#F2F4F3;border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 16px}
 .search input{flex:1;border:none;outline:none;background:transparent;font-size:14px}
 .search button{background:var(--dark);color:#fff;border:none;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer}
-.nav-actions{display:flex;gap:8px;align-items:center}
 .call{display:flex;align-items:center;gap:8px;background:#E9F7EF;color:var(--green);padding:10px 14px;border-radius:99px;font-weight:700;font-size:13px;text-decoration:none}
-.cartBtn{background:var(--dark);color:#fff;border:none;padding:11px 18px;border-radius:99px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;position:relative;overflow:hidden}
+.cartBtn{background:var(--dark);color:#fff;border:none;padding:11px 18px;border-radius:99px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
 .cartBtn i{width:20px;height:20px;background:#FFC107;color:#000;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
-.cartBtn.shake{animation:pulseSoft .4s ease}
 .wrap{max-width:1180px;margin:auto;padding:0 16px}
 .hero{margin:18px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-.hero-left{background:linear-gradient(135deg,#0B7A43 0%,#0E9A55 55%,#12B76A 100%);border-radius:24px;padding:28px;color:#fff;position:relative;overflow:hidden}
-.hero-left h1{font-size:44px;line-height:.95;letter-spacing:-1.5px;margin:14px 0 10px}
+.hero-left{background:linear-gradient(135deg,#0B7A43,#0E9A55 55%,#12B76A);border-radius:24px;padding:28px;color:#fff;position:relative;overflow:hidden}
+.hero-left .pill{display:inline-flex;gap:6px;background:rgba(255,255,255,.18);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.hero-left h1{font-size:44px;line-height:.95;letter-spacing:-1.5px;margin:16px 0 10px}
 .hero-left h1 span{color:#FFC107}
-.hero-left p{color:rgba(255,255,255,.9);line-height:1.6;max-width:440px;font-size:15px}
-.pill{display:inline-flex;gap:6px;background:rgba(255,255,255,.18);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.hero-left p{color:rgba(255,255,255,.85);line-height:1.6;max-width:440px;font-size:15px}
 .hero-btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn-white{background:#fff;color:#0B7A43;border:none;padding:13px 20px;border-radius:99px;font-weight:800;cursor:pointer;position:relative;overflow:hidden}
-.btn-white:after{content:"";position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.8s linear infinite}
+.btn-white:after{content:"";position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.5s infinite}
 .btn-dark{background:#0F1B13;color:#fff;border:none;padding:13px 20px;border-radius:99px;font-weight:700;cursor:pointer}
 .hero-stats{display:flex;gap:22px;margin-top:22px}
-.hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:12px;color:rgba(255,255,255,.85)}
+.hero-stats b{font-size:20px;display:block}.hero-stats span{font-size:12px;color:rgba(255,255,255,.8)}
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bubble{position:absolute;bottom:10px;background:rgba(255,255,255,.7);border-radius:50%;animation:bubble 3.5s linear infinite}
+.bubble:nth-child(1){left:20%;width:8px;height:8px}
+.bubble:nth-child(2){left:45%;width:12px;height:12px;animation-delay:.8s}
+.bubble:nth-child(3){left:65%;width:6px;height:6px;animation-delay:1.4s}
+.bubble:nth-child(4){left:80%;width:10px;height:10px;animation-delay:.4s}
+.wave-wrap{position:absolute;left:0;right:0;bottom:0;height:38px;overflow:hidden;opacity:.25}
+.wave{width:200%;height:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0,30 Q100,0 200,30 T400,30 T600,30 T800,30 T1000,30 T1200,30 V60 H0 Z' fill='white'/%3E%3C/svg%3E");background-size:600px 38px;animation:waveMove 3s linear infinite}
 .hero-right{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;position:relative;overflow:hidden}
+.hero-right-top{display:flex;justify-content:space-between;align-items:center}
+.hero-right-top h3{font-size:16px}.hero-right-top a{color:var(--green);font-size:13px;font-weight:700;text-decoration:none}
 .nestle-card{margin-top:14px;background:linear-gradient(135deg,#0077C8,#00A0E3);border-radius:18px;padding:18px;color:#fff;display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
-.nestle-card .big{width:68px;height:68px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:36px;flex-shrink:0;animation:floatY 2.5s ease-in-out infinite;position:relative;z-index:2}
-.nestle-card h4{font-size:18px}.nestle-card p{font-size:12px;opacity:.9;margin:4px 0}
+.nestle-card .big{width:68px;height:68px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:36px;flex-shrink:0;position:relative;z-index:2}
+.nestle-card h4{font-size:18px;line-height:1.1}.nestle-card p{font-size:12px;opacity:.9;margin:4px 0}
 .nestle-card .price{font-size:22px;font-weight:800}.nestle-card .price s{font-size:13px;opacity:.7;font-weight:400}
-.nestle-card button{background:#FFC107;border:none;padding:10px 14px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:8px;position:relative;z-index:2}
+.nestle-card button{background:#FFC107;border:none;padding:10px 14px;border-radius:99px;font-weight:800;cursor:pointer;margin-top:8px}
+.drop{position:absolute;top:0;width:6px;height:12px;background:rgba(255,255,255,.8);border-radius:50%;animation:dropFall 2.2s linear infinite}
+.drop:nth-child(1){left:30%}.drop:nth-child(2){left:60%;animation-delay:.7s}.drop:nth-child(3){left:85%;animation-delay:1.2s}
 .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.mini{background:#F7F8F7;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;transition:.2s}
-.mini:hover{transform:translateY(-2px);background:#E9F7EF}
+.mini{background:#F7F8F7;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer}
 .mini span{font-size:26px}.mini b{font-size:13px;display:block}.mini small{font-size:11px;color:var(--muted)}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none}
 .cat{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:13px;cursor:pointer}
-.cat.active{background:var(--dark);color:#fff}
+.cat.active{background:var(--dark);color:#fff;border-color:var(--dark)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;margin:10px 0 14px}
-.sec-head h2{font-size:24px}.sec-head p{color:var(--muted);font-size:13px}
+.sec-head h2{font-size:24px;letter-spacing:-.5px}.sec-head p{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.1)}
-.card-img{height:150px;display:grid;place-items:center;font-size:66px;background:linear-gradient(180deg,#F0FDF4,#fff);position:relative;overflow:hidden}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(0,0,0,.08)}
+.card-img{height:150px;display:grid;place-items:center;font-size:66px;background:linear-gradient(180deg,#F0FDF4,#fff);position:relative}
 .card-img.blue{background:linear-gradient(180deg,#E6F4FF,#fff)}
-.card-img .em{animation:floatY 3.5s ease-in-out infinite;display:block}
 .badge{position:absolute;top:10px;left:10px;background:#FF3B30;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;z-index:2}
 .badge.blue{background:#0077C8}
-.card-body{padding:14px}.card-body small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.card-body{padding:14px}
+.card-body small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
 .card-body h3{font-size:15px;line-height:1.3;margin:5px 0;min-height:38px}
 .stars{color:#FFC107;font-size:12px}
-.price-row{display:flex;align-items:center;gap:8px;margin:8px 0}.price-row b{font-size:18px}.price-row s{color:#98A2B3;font-size:13px}.price-row span{background:#FFF3CD;color:#856404;font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px}
-.add{width:100%;background:var(--dark);color:#fff;border:none;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;transition:.2s}
-.add:active{transform:scale(.96)}.add.blue{background:#0077C8}
+.price-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.price-row b{font-size:18px}.price-row s{color:#98A2B3;font-size:13px}.price-row span{background:#FFF3CD;color:#856404;font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px}
+.add{width:100%;background:var(--dark);color:#fff;border:none;padding:11px;border-radius:12px;font-weight:700;cursor:pointer}
+.add.blue{background:#0077C8}
 .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
-.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:flex-start}
 .feat span{width:42px;height:42px;background:#E9F7EF;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
 .feat b{font-size:14px;display:block}.feat small{color:var(--muted);font-size:12px;line-height:1.5;display:block;margin-top:2px}
-.banner{background:#0F1B13;color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 22px;position:relative;overflow:hidden}
+.road{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:6px 0 18px;position:relative;overflow:hidden}
+.road-line{height:4px;background:repeating-linear-gradient(90deg,#D0D5DD 0 18px,transparent 18px 32px);margin-top:12px}
+.bike{position:absolute;top:6px;font-size:28px;animation:bikeRide 7s linear infinite}
+.bike .wheel{display:inline-block;animation:wheelSpin 1s linear infinite}
+.banner{background:#0F1B13;color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 22px}
 .banner h3{font-size:22px}.banner h3 span{color:#FFC107}.banner p{color:#D0D5DD;font-size:13px;margin-top:4px}
-.banner button{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px;position:relative;z-index:2}
+.banner button{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:400px;background:#fff;z-index:90;transform:translateX(105%);transition:.35s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:100%;max-width:400px;background:#fff;z-index:90;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
-.d-head{padding:18px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.d-head{padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
 .d-head button{border:none;background:#F2F4F3;padding:8px 12px;border-radius:99px;cursor:pointer;font-weight:700}
 .d-items{flex:1;overflow:auto;padding:14px}
 .c-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2F4F3}
-.c-item .em{width:52px;height:52px;background:#F7F8F7;border-radius:12px;display:grid;place-items:center;font-size:26px}
+.c-item .em{width:52px;height:52px;background:#F7F8F7;border-radius:12px;display:grid;place-items:center;font-size:26px;flex-shrink:0}
 .qty{display:inline-flex;align-items:center;gap:10px;background:#F2F4F3;padding:4px;border-radius:99px;margin-top:8px}
-.qty button{width:26px;height:26px;border:none;background:#fff;border-radius:50%;cursor:pointer;font-weight:800}
+.qty button{width:26px;height:26px;border:none;background:#fff;border-radius:50%;cursor:pointer;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .d-foot{padding:16px;border-top:1px solid var(--line)}
 .d-foot input,.d-foot textarea,.d-foot select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin:5px 0;font-size:14px;outline:none}
 .row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.total{font-size:18px;font-weight:800}
@@ -130,72 +118,69 @@ footer{background:#0F1B13;color:#fff;margin-top:22px;padding:28px 0 18px}
 .foot{max-width:1180px;margin:auto;padding:0 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
 .foot h4{margin-bottom:10px}.foot p,.foot a{color:#D0D5DD;font-size:13px;line-height:1.8;text-decoration:none;display:block}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0F1B13;color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:120;font-size:13px;font-weight:600}
-.fly{position:fixed;z-index:200;font-size:34px;pointer-events:none;animation:flyToCart .7s ease-in forwards}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-left h1{font-size:34px}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}.call{display:none}}
 </style>
 </head>
 <body>
-<div class="top">🚚 <b>FREE Delivery</b> Rs 2000+ pe &nbsp; • &nbsp; 💧 Nestle Pani 30 Min Me &nbsp; • &nbsp; 📞 0309-9047288</div>
+<div class="top">🚚 <b>FREE Delivery</b> Rs 2000+ ke order pe &nbsp; • &nbsp; 💧 Nestle Pani 30 Min Me &nbsp; • &nbsp; 📞 0309-9047288</div>
 <header class="nav"><div class="nav-in">
 <a class="logo" href="#"><div class="logo-icon">🛒</div><div><b>HAFIZ USAMA <span>KIRYANA</span></b><br><small>NESTLE PANI • HOME DELIVERY</small></div></a>
-<div class="search"><input id="searchInput" placeholder="Search karo... Nestle, Chawal, Oil..." oninput="render()"><button>Search</button></div>
-<div class="nav-actions"><a class="call" href="tel:03099047288">📞 0309-9047288</a><button class="cartBtn" id="cartBtn" onclick="openCart()">🛒 Cart <i id="cartCount">0</i></button></div>
+<div class="search"><input id="searchInput" placeholder="Search karo... Nestle, Chawal, Oil, Daal..." oninput="render()"><button onclick="render()">Search</button></div>
+<div class="nav-actions"><a class="call" href="tel:03099047288">📞 0309-9047288</a><button class="cartBtn" onclick="openCart()">🛒 Cart <i id="cartCount">0</i></button></div>
 </div></header>
-
 <div class="wrap">
 <div class="hero">
 <div class="hero-left">
-<div class="bubbles"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div>
+<div class="bubbles"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div>
+<div class="wave-wrap"><div class="wave"></div></div>
 <span class="pill">✨ Lahore ka No.1 Kiryana Store</span>
 <h1>Ghar ka Saman,<br><span>Ab Ghar Pe.</span></h1>
-<p>Nestle Pure Life Pani + Poora Kiryana — Wholesale rate pe, 30-45 minute me tumhare darwaze pe.</p>
+<p>Nestle Pure Life Pani + Poora Kiryana — Wholesale rate pe, 30-45 minute me tumhare darwaze pe. Cash on Delivery available.</p>
 <div class="hero-btns"><button class="btn-white" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">💧 Nestle Pani Order Karo →</button><button class="btn-dark" onclick="setCat('Chawal & Atta')">Kiryana Dekho</button></div>
 <div class="hero-stats"><div><b>500+</b><span>Happy Customers</span></div><div><b>30 Min</b><span>Fast Delivery</span></div><div><b>4.9 ★</b><span>Rating</span></div></div>
-<div class="wave-wrap"><div class="wave"></div></div>
 </div>
 <div class="hero-right">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3>🔥 Aaj ka Best Seller</h3><a href="#" onclick="setCat('Nestle Pani');return false" style="color:#0B7A43;font-size:13px;font-weight:700;text-decoration:none">Sab Dekho →</a></div>
-<div class="nestle-card"><div class="bubbles"><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div></div><div class="big">💧</div><div style="flex:1;position:relative;z-index:2"><h4>Nestle Pure Life</h4><p>19 Litre Gallon • Sealed • Original</p><div class="price">Rs 450 <s>Rs 550</s></div><button onclick="addToCart(1,this)">+ Add to Cart</button></div></div>
+<div class="hero-right-top"><h3>🔥 Aaj ka Best Seller</h3><a href="#" onclick="setCat('Nestle Pani');return false">Sab Dekho →</a></div>
+<div class="nestle-card"><div class="drop"></div><div class="drop"></div><div class="drop"></div><div class="big float">💧</div><div style="flex:1;position:relative;z-index:2"><h4>Nestle Pure Life</h4><p>19 Litre Gallon • Sealed • Original</p><div class="price">Rs 450 <s>Rs 550</s></div><button onclick="addToCart(1)">+ Add to Cart</button></div></div>
 <div class="mini-grid">
-<div class="mini"><span>💧</span><div><b>1.5 Litre Pack</b><small>Rs 540 • 6 Bottles</small></div></div>
-<div class="mini"><span>💧</span><div><b>500ml Pack</b><small>Rs 480 • 12 Bottles</small></div></div>
-<div class="mini"><span>🍚</span><div><b>Basmati Chawal</b><small>Rs 1,450 • 5 KG</small></div></div>
-<div class="mini"><span>🫗</span><div><b>Cooking Oil</b><small>Rs 2,750 • 5 Litre</small></div></div>
-</div>
-<!-- REAL BIKE ANIMATION -->
-<div class="road"><div class="road-line"></div><div class="bike"><span>🛵</span></div></div>
-<p style="font-size:11px;color:#667085;text-align:center;margin-top:6px">🛵 Rider nikal gaya hai — Tumhara order raste me hai!</p>
+<div class="mini" onclick="addToCart(2)"><span>💧</span><div><b>1.5 Litre Pack</b><small>Rs 540 • 6 Bottles</small></div></div>
+<div class="mini" onclick="addToCart(3)"><span>💧</span><div><b>500ml Pack</b><small>Rs 480 • 12 Bottles</small></div></div>
+<div class="mini" onclick="addToCart(5)"><span>🍚</span><div><b>Basmati Chawal</b><small>Rs 1,450 • 5 KG</small></div></div>
+<div class="mini" onclick="addToCart(7)"><span>🫗</span><div><b>Cooking Oil</b><small>Rs 2,750 • 5 Litre</small></div></div>
 </div>
 </div>
-
+</div>
 <div class="cats" id="cats"></div>
-<div class="sec-head"><div><h2 id="secTitle">💧 Nestle Pani</h2><p id="secSub">Sab se zyada chalne wala saman</p></div></div>
+<div class="sec-head"><div><h2 id="secTitle">💧 Nestle Pani</h2><p id="secSub">Sab se zyada chalne wala saman</p></div><div style="font-size:13px;font-weight:700">Sort: Popular ▼</div></div>
 <div class="grid" id="grid"></div>
-
+<div id="products"></div>
 <div class="features">
 <div class="feat"><span>🚚</span><div><b>30 Min Delivery</b><small>Lahore me tez tareen home delivery</small></div></div>
 <div class="feat"><span>💧</span><div><b>100% Original Nestle</b><small>Sealed gallon, koi milawat nahi</small></div></div>
 <div class="feat"><span>💰</span><div><b>Wholesale Rate</b><small>Bazar se sasta, ghar pe</small></div></div>
 <div class="feat"><span>💵</span><div><b>Cash on Delivery</b><small>Pehle saman dekho, phir paise do</small></div></div>
 </div>
-
-<div class="banner"><div class="bubbles"><div class="bubble"></div><div class="bubble"></div></div><div style="position:relative;z-index:2"><h3>Bulk me chahiye? <span>Office / Dukan ke liye?</span></h3><p>19 Litre Gallon ka monthly plan lo aur har mahine bachao.</p></div><button onclick="window.open('https://wa.me/923099047288?text=Salam! Mujhe Nestle Pani ka monthly plan chahiye','_blank')">📲 WhatsApp Karo</button></div>
+<div class="road"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>🛵 Rider nikal gaya hai...</span><span style="color:var(--green)">● LIVE • 30 Min Me Pohnchega</span></div><div class="bike">🛵<span class="wheel">🛞</span></div><div class="road-line"></div></div>
+<div class="banner"><div><h3>Bulk me chahiye? <span>Office / Dukan ke liye?</span></h3><p>19 Litre Gallon ka monthly plan lo aur har mahine bachao. WhatsApp karo!</p></div><button onclick="window.open('https://wa.me/923099047288?text=Salam! Mujhe Nestle Pani ka monthly plan chahiye','_blank')">📲 WhatsApp Karo</button></div>
 </div>
-
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="drawer" id="drawer">
 <div class="d-head"><h3>🛒 Tumhara Cart</h3><button onclick="closeCart()">✕ Close</button></div>
 <div class="d-items" id="cartItems"></div>
 <div class="d-foot">
-<input id="custName" placeholder="👤 Apna Naam"><input id="custPhone" placeholder="📞 Phone - 03xx-xxxxxxx"><textarea id="custAddr" rows="2" placeholder="🏠 Poora Address..."></textarea>
+<input id="custName" placeholder="👤 Apna Naam">
+<input id="custPhone" placeholder="📞 Phone - 03xx-xxxxxxx">
+<textarea id="custAddr" rows="2" placeholder="🏠 Poora Address..."></textarea>
 <select id="payMethod"><option>Cash on Delivery</option><option>JazzCash</option><option>Easypaisa</option></select>
-<div class="row"><span>Subtotal</span><span id="subTotal">Rs 0</span></div><div class="row"><span>Delivery</span><span id="delFee">Rs 0</span></div><div class="row total"><span>Total</span><span id="grandTotal">Rs 0</span></div>
-<button class="wa" onclick="orderWhatsApp()">📲 WhatsApp Pe Order Karo</button><button class="call2" onclick="window.location.href='tel:03099047288'">📞 Call Karo - 0309-9047288</button>
-</div></div>
-
-<footer><div class="foot"><div><h4>🛒 HAFIZ USAMA KIRYANA STORE</h4><p>Nestle Pani + Poora Kiryana, ghar pe. Lahore ka apna store.</p><p style="margin-top:10px">⭐ 4.9 Rating • 500+ Customers</p></div><div><h4>Quick Links</h4><a href="#" onclick="setCat('Nestle Pani');return false">💧 Nestle Pani</a><a href="#" onclick="setCat('Chawal & Atta');return false">🍚 Chawal & Atta</a><a href="#" onclick="setCat('Oil & Ghee');return false">🫗 Oil & Ghee</a></div><div><h4>Contact</h4><p>📞 0309-9047288</p><p>📲 WhatsApp: 0309-9047288</p><p>📍 Lahore, Pakistan</p><p>🕐 Subha 8 - Raat 11</p></div></div><p style="text-align:center;font-size:12px;color:#667085;margin-top:20px">© 2026 Hafiz Usama Kiryana Store</p></footer>
+<div class="row"><span>Subtotal</span><span id="subTotal">Rs 0</span></div>
+<div class="row"><span>Delivery</span><span id="delFee">Rs 0</span></div>
+<div class="row total"><span>Total</span><span id="grandTotal">Rs 0</span></div>
+<button class="wa" onclick="orderWhatsApp()">📲 WhatsApp Pe Order Karo</button>
+<button class="call2" onclick="window.location.href='tel:03099047288'">📞 Call Karo - 0309-9047288</button>
+</div>
+</div>
+<footer><div class="foot"><div><h4>🛒 HAFIZ USAMA KIRYANA STORE</h4><p>Nestle Pani + Poora Kiryana, ghar pe. Lahore ka apna store.</p><p style="margin-top:10px">⭐ 4.9 Rating • 500+ Customers</p></div><div><h4>Quick Links</h4><a href="#" onclick="setCat('Nestle Pani');return false">💧 Nestle Pani</a><a href="#" onclick="setCat('Chawal & Atta');return false">🍚 Chawal & Atta</a><a href="#" onclick="setCat('Oil & Ghee');return false">🫗 Oil & Ghee</a><a href="#" onclick="setCat('Daal & Chana');return false">🫘 Daal & Chana</a></div><div><h4>Contact</h4><p>📞 0309-9047288</p><p>📲 WhatsApp: 0309-9047288</p><p>📍 Lahore, Pakistan</p><p>🕐 Subha 8 - Raat 11</p></div></div><p style="text-align:center;font-size:12px;color:#667085;margin-top:20px">© 2026 Hafiz Usama Kiryana Store • Sab Haq Mehfooz Hain</p></footer>
 <div class="toast" id="toast"></div>
-
 <script>
 const products=[
 {id:1,name:"Nestle Pure Life - 19L Gallon",unit:"19 Litre • Gallon",price:450,old:550,cat:"Nestle Pani",em:"💧",tag:"BEST SELLER",blue:true},
@@ -219,27 +204,32 @@ let activeCat="Nestle Pani";let cart=JSON.parse(localStorage.getItem("usama_cart
 const cats=["Nestle Pani","Chawal & Atta","Oil & Ghee","Daal & Chana","Masala","Ghar Ka Saman","All"];
 function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c==="Nestle Pani"?"💧 "+c:c==="All"?"🏠 All":c}</div>`).join("");}
 function setCat(c){activeCat=c;renderCats();render();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
-function render(){const q=document.getElementById("searchInput").value.toLowerCase();const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("secTitle").innerText=activeCat==="All"?"🛒 Sab Products":activeCat==="Nestle Pani"?"💧 Nestle Pani":activeCat;document.getElementById("grid").innerHTML=list.map(p=>`<div class="card" id="products"><div class="card-img ${p.blue?'blue':''}">${p.tag?`<span class="badge ${p.blue?'blue':''}">${p.tag}</span>`:''}<span class="em">${p.em}</span></div><div class="card-body"><small>${p.cat}</small><h3>${p.name}</h3><div class="stars">★★★★★ <span style="color:#667085">4.9</span></div><div style="font-size:12px;color:#667085;margin-top:4px">${p.unit}</div><div class="price-row"><b>Rs ${p.price}</b><s>Rs ${p.old}</s><span>SAVE Rs ${p.old-p.price}</span></div><button class="add ${p.blue?'blue':''}" onclick="addToCart(${p.id},this)">+ Add to Cart</button></div></div>`).join("");updateCartUI();}
-function flyAnim(el,em){
-  if(!el) return; const r=el.getBoundingClientRect();
-  const f=document.createElement("div"); f.className="fly"; f.innerText=em;
-  f.style.left=r.left+"px"; f.style.top=r.top+"px"; document.body.appendChild(f);
-  setTimeout(()=>f.remove(),700);
-  const cb=document.getElementById("cartBtn"); cb.classList.remove("shake"); void cb.offsetWidth; cb.classList.add("shake");
-}
-function addToCart(id,el){
-  const p=products.find(x=>x.id===id);
-  flyAnim(el,p?p.em:"💧");
-  const f=cart.find(i=>i.id===id); if(f)f.qty++; else cart.push({id,qty:1});
-  save(); showToast("✅ Cart me add ho gaya"); updateCartUI();
-}
+function render(){const q=document.getElementById("searchInput").value.toLowerCase();const list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("secTitle").innerText=activeCat==="All"?"🛒 Sab Products":activeCat==="Nestle Pani"?"💧 Nestle Pani":activeCat;document.getElementById("secSub").innerText=activeCat==="Nestle Pani"?"Sab se zyada chalne wala saman":list.length+" products available";document.getElementById("grid").innerHTML=list.map(p=>`<div class="card"><div class="card-img ${p.blue?'blue':''}">${p.tag?`<span class="badge ${p.blue?'blue':''}">${p.tag}</span>`:''}<span class="${p.blue?'float':''}">${p.em}</span></div><div class="card-body"><small>${p.cat}</small><h3>${p.name}</h3><div class="stars">★★★★★ <span style="color:#667085">4.9 (120)</span></div><div style="font-size:12px;color:#667085;margin-top:4px">${p.unit}</div><div class="price-row"><b>Rs ${p.price}</b><s>Rs ${p.old}</s><span>SAVE Rs ${p.old-p.price}</span></div><button class="add ${p.blue?'blue':''}" onclick="addToCart(${p.id})">+ Add to Cart</button></div></div>`).join("")||"<p>Koi product nahi mila</p>";updateCartUI();}
+function addToCart(id){const f=cart.find(i=>i.id===id);if(f)f.qty++;else cart.push({id,qty:1});save();showToast("✅ Cart me add ho gaya");updateCartUI();}
 function changeQty(id,d){const f=cart.find(i=>i.id===id);if(!f)return;f.qty+=d;if(f.qty<=0)cart=cart.filter(i=>i.id!==id);save();updateCartUI();}
 function save(){localStorage.setItem("usama_cart",JSON.stringify(cart));}
-function updateCartUI(){document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);const box=document.getElementById("cartItems");if(!cart.length)box.innerHTML="<div style='text-align:center;padding:40px 10px'><div style='font-size:48px'>🛒</div><b>Cart khaali hai</b><p style='color:#667085;font-size:13px;margin-top:6px'>Pehle Nestle Pani ya Kiryana add karo</p></div>";else box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="c-item"><div class="em">${p.em}</div><div style="flex:1"><b style="font-size:14px">${p.name}</b><div style="font-size:12px;color:#667085">${p.unit}</div><div style="font-size:13px;margin-top:4px">Rs ${p.price} × ${i.qty} = <b>Rs ${p.price*i.qty}</b></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button><button onclick="changeQty(${p.id},-${i.qty})" style="background:none;color:#FF3B30">🗑️</button></div></div></div>`}).join("");const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub===0?0:(sub>=2000?0:100);document.getElementById("subTotal").innerText="Rs "+sub;document.getElementById("delFee").innerText=sub===0?"Rs 0":(del===0?"FREE 🎉":"Rs "+del);document.getElementById("grandTotal").innerText="Rs "+(sub+del);}
+function updateCartUI(){document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0);const box=document.getElementById("cartItems");if(!cart.length)box.innerHTML="<div style='text-align:center;padding:40px 10px'><div style='font-size:48px'>🛒</div><b>Cart khaali hai</b><p style='color:#667085;font-size:13px;margin-top:6px'>Pehle Nestle Pani ya Kiryana add karo</p></div>";else box.innerHTML=cart.map(i=>{const p=products.find(x=>x.id===i.id);return `<div class="c-item"><div class="em">${p.em}</div><div style="flex:1"><b style="font-size:14px">${p.name}</b><div style="font-size:12px;color:#667085">${p.unit}</div><div style="font-size:13px;margin-top:4px">Rs ${p.price} × ${i.qty} = <b>Rs ${p.price*i.qty}</b></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${i.qty}</b><button onclick="changeQty(${p.id},1)">+</button><button onclick="changeQty(${p.id},-${i.qty})" style="background:none;box-shadow:none;color:#FF3B30">🗑️</button></div></div></div>`}).join("");const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub===0?0:(sub>=2000?0:100);document.getElementById("subTotal").innerText="Rs "+sub;document.getElementById("delFee").innerText=sub===0?"Rs 0":(del===0?"FREE 🎉":"Rs "+del);document.getElementById("grandTotal").innerText="Rs "+(sub+del);}
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").style.display="block";updateCartUI();}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").style.display="none";}
 function showToast(t){const el=document.getElementById("toast");el.innerText=t;el.style.display="block";setTimeout(()=>el.style.display="none",2200);}
-function orderWhatsApp(){if(!cart.length)return showToast("Pehle cart me kuch add karo!");const name=document.getElementById("custName").value.trim();const phone=document.getElementById("custPhone").value.trim();const addr=document.getElementById("custAddr").value.trim();if(!name||!phone||!addr)return showToast("Naam, Phone aur Address zaroori hai!");const pay=document.getElementById("payMethod").value;let msg=`*NEW ORDER - Hafiz Usama Kiryana*%0A%0A*Naam:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Order:*%0A`;cart.forEach(i=>{const p=products.find(x=>x.id===i.id);msg+=`• ${p.name} x ${i.qty} = Rs ${p.price*i.qty}%0A`;});const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub>=2000?0:100;msg+=`%0A*Subtotal:* Rs ${sub}%0A*Delivery:* ${del===0?"FREE":"Rs "+del}%0A*Total:* Rs ${sub+del}`;window.open(`https://wa.me/923099047288?text=${msg}`,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order WhatsApp pe bhej diya!");}
+async function orderWhatsApp(){
+if(!cart.length) return showToast("Pehle cart me kuch add karo!");
+const name=document.getElementById("custName").value.trim();
+const phone=document.getElementById("custPhone").value.trim();
+const addr=document.getElementById("custAddr").value.trim();
+if(!name||!phone||!addr) return showToast("Naam, Phone aur Address zaroori hai!");
+const pay=document.getElementById("payMethod").value;
+try{
+const res=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,address:addr,cart,payment:pay})});
+const data=await res.json();
+if(data.success){window.open(data.whatsapp,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order #"+data.order_id+" save ho gaya!");return;}
+}catch(e){}
+let msg=`*NEW ORDER - Hafiz Usama Kiryana*%0A%0A*Naam:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${addr}%0A*Payment:* ${pay}%0A%0A*Order:*%0A`;
+cart.forEach(i=>{const p=products.find(x=>x.id===i.id);msg+=`• ${p.name} x ${i.qty} = Rs ${p.price*i.qty}%0A`;});
+const sub=cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);const del=sub>=2000?0:100;
+msg+=`%0A*Subtotal:* Rs ${sub}%0A*Delivery:* ${del===0?"FREE":"Rs "+del}%0A*Total:* Rs ${sub+del}`;
+window.open(`https://wa.me/923099047288?text=${msg}`,"_blank");cart=[];save();updateCartUI();closeCart();showToast("✅ Order WhatsApp pe bhej diya!");
+}
 renderCats();render();
 </script>
 </body>
